@@ -11,11 +11,12 @@ from email.mime.multipart import MIMEMultipart
 
 load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-ENDPOINT_SECRET_KEY = os.getenv("ENDPOINT_SECRIT_KEY")
 GOOGLE_CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID')
 PORKBUN_USERNAME = os.getenv("PORKBUN_USERNAME")
 PORKBUN_PASSWORD = os.getenv('PORKBUN_PASSWORD')
 EMAIL_ADDRESS = os.getenv('EMAIL_ADDRESS')
+
+persist_directory = os.path.join(settings.MEDIA_ROOT, 'chromadb')
 
 
 # convert openai response to html
@@ -42,27 +43,29 @@ def generate_jwt_token(email, password):
 def send_verify_mail(user_email, token):
     try:
         # Set up SMTP server credentials
-        smtp_server = 'smtp.gmail.com'
+        smtp_server = 'smtp.porkbun.com'
         port = 587  # TLS port
 
         # Sender and recipient details
-        sender_email = GMAIL_ADDRESS
+        sender_email = EMAIL_ADDRESS
         receiver_email = user_email
-        password = GMAIL_APP_PASSWORD  # Your Gmail account password
+        username = PORKBUN_USERNAME
+        password = PORKBUN_PASSWORD  # Your Gmail account password
 
         # Create a multipart message object
         message = MIMEMultipart()
         message['From'] = sender_email
         message['To'] = receiver_email
-        message['Subject'] = 'Confirm Your Email - PDF CAKE'
+        message['Subject'] = 'Confirm Your Email - Search RTB'
 
         # Add email body
-        mail_body=f'<table style="color:#000000; margin-top: 1.5rem; margin-right: 1rem; background-clip: padding-box; box-shadow: 0 0.125rem 0.625rem 0 rgba(76, 78, 100, 0.22); border-radius: 0.625rem; width: 100%; box-sizing: border-box;"><tbody><tr><td style="padding: 1.5rem; text-align: center; font-size: 24pt;">Welcome!</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">Thank you for signing up with PDF CAKE.</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">To begin your PDF CAKE journey, please confirm your signup.</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">Click the following button to confirm your signup:</td></tr><tr><td style="text-align: center; padding: 0.5rem;"><a type="button" style="padding: 0.5rem; padding-left: 1rem; padding-right: 1rem; display: inline-block; color: #fff; background-color: #666cff; border-color: #666cff; text-transform: uppercase; letter-spacing: 0.4px; box-shadow: 0px 4px 8px -4px rgba(76, 78, 100, 0.42); border-radius: 0.5rem; text-decoration: none;" href="https://pdfcake.com/verify/{token}">Confirm</a></td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">Sincerely yours,</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem; padding-bottom: 1.5rem;">PDF CAKE Team</td></tr></tbody></table>'
+        mail_body=f'<table style="color:#000000; margin-top: 1.5rem; margin-right: 1rem; background-clip: padding-box; box-shadow: 0 0.125rem 0.625rem 0 rgba(76, 78, 100, 0.22); border-radius: 0.625rem; width: 100%; box-sizing: border-box;"><tbody><tr><td style="padding: 1.5rem; text-align: center; font-size: 24pt;">Welcome!</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">Thank you for signing up with Search RTB.</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">To begin your Search RTB journey, please confirm your signup.</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">Click the following button to confirm your signup:</td></tr><tr><td style="text-align: center; padding: 0.5rem;"><a type="button" style="padding: 0.5rem; padding-left: 1rem; padding-right: 1rem; display: inline-block; color: #fff; background-color: #666cff; border-color: #666cff; text-transform: uppercase; letter-spacing: 0.4px; box-shadow: 0px 4px 8px -4px rgba(76, 78, 100, 0.42); border-radius: 0.5rem; text-decoration: none;" href="https://pdfcake.com/verify/{token}">Confirm</a></td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">Sincerely yours,</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem; padding-bottom: 1.5rem;">Search RTB Team</td></tr></tbody></table>'
         message.attach(MIMEText(mail_body, 'html'))
+
         # Connect to the SMTP server, start TLS encryption, and login
         server = smtplib.SMTP(smtp_server, port)
         server.starttls()
-        server.login(sender_email, password)
+        server.login(username, password)
 
         # Send the email
         server.sendmail(sender_email, receiver_email, message.as_string())
@@ -72,81 +75,11 @@ def send_verify_mail(user_email, token):
         return False
 
 
-# resend verify mail
-def resend_mail(request):
-    if request.method == 'POST':
-        verification_id = request.POST['verification_id']
-        if Verification.objects.filter(id=verification_id).exists():
-            verification = Verification.objects.get(id=verification_id)
-            if verification.count >= 5:
-                current_time = datetime.datetime.now()
-                difference = current_time - verification.modified_at
-                if difference < datetime.timedelta(hours=1):
-                    return JsonResponse({'error':'Too many emails are sent. Please try after a hour'})
-                else:
-                    verification.count = 0
-            email = verification.email
-            password = verification.password
-            token = generate_jwt_token(email, password)
-            ok = send_verify_mail(email, token)
-            if ok:
-                verification.count += 1
-                verification.save()
-                return JsonResponse({'success':'Verification email is sent! please conform in your inbox.'})
-            else:
-                return JsonResponse({'error':'You are not available to send verification email now. Please try after a hour'})
-        else: return JsonResponse({'error':'Bad Request.'})
-    return JsonResponse({'error':'Invalid Request.'})
-
-
-upload_limits = [1, 100, float('inf'), float('inf')]
-chat_limits = [500, 5000, float('inf'), float('inf')]
-file_size_limits = [limit * 1024 * 1024 for limit in [10, 50, 50, 100]]
-
-
-def get_uploads_monthly(user_id):
-    documents = Document.objects.filter(user=user_id)
-    count_documents_month = 0
-    
-    end_datetime = datetime.datetime.now()  # Replace with your ending datetime
-    start_datetime = end_datetime - relativedelta(months=1)  # Set start_datetime as one month ago
-    
-    for document in documents:
-        if start_datetime <= document.created_at <= end_datetime:
-            count_documents_month += 1
-    return count_documents_month
-
-def get_chats_monthly(user_id):
-    chats = Chat.objects.filter(user=user_id)
-    count_chats_month = 0
-    for chat in chats:
-        start_datetime = chat.created_at  # Replace with your starting datetime
-        end_datetime = datetime.datetime.now()  # Replace with your ending datetime
-        months_diff = relativedelta(end_datetime, start_datetime).months
-        if months_diff == 0: count_chats_month += 1
-    return count_chats_month
-# User = get_user_model()
-
-def current_best_plan(user):
-    billings = Billing.objects.filter(user=user, status='paid')
-    if len(billings) == 0:
-        return 0
-    best_plan = 0
-    for billing in billings:
-        start_datetime = billing.created_at  # Replace with your starting datetime
-        end_datetime = datetime.datetime.now()  # Replace with your ending datetime
-        months_diff = relativedelta(end_datetime, start_datetime).months
-        product = Product.objects.get(product_id=billing.product_id)
-        if product is None or months_diff >= product.duration:
-            continue
-        if best_plan < product.level:
-            best_plan = product.level
-    return best_plan
-
 from langchain.vectorstores import Chroma
 from langchain.document_loaders import PyMuPDFLoader, TextLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.embeddings.openai import OpenAIEmbeddings
+
 
 # Create chromdb for each document when uploading
 def read(user_id, document_id):
@@ -165,7 +98,6 @@ def read(user_id, document_id):
     text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=1000, chunk_overlap=20)
     docs = text_splitter.split_documents((documents))
     embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
-    persist_directory = os.path.join(settings.MEDIA_ROOT, str(user_id), str(document_id))
     if not os.path.exists(persist_directory):
         os.makedirs(persist_directory)
     try:
@@ -183,7 +115,7 @@ from langchain.vectorstores import Chroma
 from langchain.chat_models import ChatOpenAI
 
 # get answer to question
-def get_answer(question, user_id, document_id, save=True):
+def get_answer(question, user_id, save=True):
     # Prompt
     template = """
                 Act as a AI assistant that read PDF and chat with user to explain PDF.
@@ -211,14 +143,13 @@ def get_answer(question, user_id, document_id, save=True):
     prompt = PromptTemplate(input_variables=["query", "context"], template=template)
 
     new_chat = {}
-    new_chat['document'] = Document.objects.get(id=document_id).id
     new_chat['question'] = question
     new_chat['sent'] = datetime.datetime.now().isoformat()
 
-    db = Chroma(persist_directory=os.path.join(settings.MEDIA_ROOT, str(user_id), str(document_id)), embedding_function=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY))
+    db = Chroma(persist_directory=persist_directory, embedding_function=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY))
     llm = ChatOpenAI(openai_api_key=OPENAI_API_KEY, model_name='gpt-3.5-turbo')
     memory = ConversationBufferWindowMemory(memory_key='chat_history', return_messages=True)
-    chat_history_path = os.path.join(settings.MEDIA_ROOT, str(user_id), str(document_id), 'history.json')
+    chat_history_path = os.path.join(settings.MEDIA_ROOT, str(user_id), 'history.json')
     chats = []
     if os.path.exists(chat_history_path) and save:
         with open(chat_history_path) as json_file:
@@ -227,8 +158,12 @@ def get_answer(question, user_id, document_id, save=True):
             for chat in chats:
                 memory.chat_memory.add_user_message(chat['question'])
                 memory.chat_memory.add_ai_message(chat['answer'])
-    qa = ConversationalRetrievalChain.from_llm(llm, retriever=db.as_retriever(), memory = memory)
-    # qa.combine_docs_chain.llm_chain.prompt = prompt
+    db = None
+    try:
+        db = Chroma(persist_directory=persist_directory, embedding_function=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY))
+        qa = ConversationalRetrievalChain.from_llm(llm, retriever=db.as_retriever(), memory = memory)
+    except:
+        qa = ConversationalRetrievalChain.from_llm(llm, memory = memory)
     qa.combine_docs_chain.llm_chain.prompt = prompt
     # langchain
     try: 
@@ -247,7 +182,6 @@ def get_answer(question, user_id, document_id, save=True):
         with open(chat_history_path, 'w') as json_file:
             # Write the data to the JSON file
             json.dump(chats, json_file)
-
     return response
 
 
@@ -358,81 +292,3 @@ def get_ocr_text(pdf_path):
     return text_file
     # End of main function!
 
-faqs = [
-    {
-        'name' : 'Usage & Features',
-        'qas' : [
-            {
-                'question':"How can I utilize PDFCake?",
-                'answer':'PDF Cake can be used for various purposes with your PDFs. You can ask questions, review documents, find information, and more in seconds. It saves you hours of scrolling and allows you to understand documents deeply in minutes. Try it for free yourself.'
-            },
-            {
-                'question':"What kind of questions should I ask?",
-                'answer':'Feel free to ask any question you want! We are here to provide answers and assist you with any type of question. Common questions include: "Can you summarize this document?" and "Give me the big takeaways from this document".'
-            },
-            {
-                'question':"How does it work?",
-                'answer':'Getting started is easy! Simply sign up, upload a document, and start chatting with it. You can ask questions and chat with your documents using natural language. The underlying AI model will retrieve any relevant information from the document and give you a well-informed answer.'
-            },
-            {
-                'question':"What type of document can I upload?",
-                'answer':'You can only upload PDF (.pdf) files at the moment. However, we are working to support more file types in the future.'
-            },
-            {
-                'question' : 'What should I do if I\'m having trouble placing an subcription?',
-                'answer' : 'For any technical difficulties you are experiencing with our website, please email us at <a href="javascript:void(0);">pdfcake@gmail.com</a>'
-            }
-        ]
-    },
-    {
-        'name' : 'Functionality',
-        'qas' : [
-            {
-                'question':"Does PDFCake support different languages?",
-                'answer':'Yes, PDF Cake works with 90+ languages. You can upload documents in different languages, ask questions in various languages, and even translate between different languages.'
-            },
-            {
-                'question':"Is the information provided accurate?",
-                'answer':'PDFCake generates answers based on the content of the document you upload. If it\'s a legal document, our AI utilizes information from that document to provide accurate responses and find relevant information. It is accurate and uses the latest AI technology to be your partner to increase productivity and allow you to learn better.'
-            },
-            {
-                'question':"What OpenAI model does PDF Cake use?",
-                'answer':'We use gpt-3.5-turbo-16k for all paying customers. For freemium users, we use gpt-3.5-turbo (4K base model). The gpt-3.5-turbo-16k model offers four times the context length of the 4k base model.'
-            },
-            {
-                'question':"Where are my files stored?",
-                'answer':'Your uploaded documents undergo encryption both during storage and while being transferred. They are securely stored by our data storage provider, who holds a SOC2 Type II certification. We understand that some individuals prioritize data privacy, which is why we offer a private document option for processing PDF documents. By choosing this option, your documents will never come into contact with our cloud storage, ensuring their confidentiality.'
-            },
-        ]
-    },
-    {
-        'name' : 'Pricing & Payment',
-        'qas' : [
-            {
-                'question':"Is PDF Cake free?",
-                'answer':'Yes, you can upload 1 PDF file (max 10MB) to try it out for free. We also have paid plans that give you more quota.'
-            },
-            {
-                'question':"How do I pay for my order?",
-                'answer':'We accept Visa®, MasterCard®, American Express®, and PayPal®. Our servers encrypt all information submitted to them, so you can be confident that your credit card information will be kept safe and secure.'
-            },
-            {
-                'question':"Billing and refunds",
-                'answer':'As a result of the product, we pay high cost to run the business, so we regret to inform you that we do not provide any form of refunds, whether partial or in full, at this time. However, you have the freedom to cancel your subscription effortlessly whenever you desire. Once you decide to cancel, no further charges will be incurred.'
-            },
-        ]
-    }
-]
-
-import stripe
-COUPON_ID = os.getenv('COUPON_ID')
-
-def get_promotion_code():
-    try:
-        return stripe.PromotionCode.create(
-            coupon=COUPON_ID,
-            active=True
-        )
-    except:
-        return null
- 
