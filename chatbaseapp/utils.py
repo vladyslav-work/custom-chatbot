@@ -16,6 +16,7 @@ PORKBUN_USERNAME = os.getenv("PORKBUN_USERNAME")
 PORKBUN_PASSWORD = os.getenv('PORKBUN_PASSWORD')
 EMAIL_ADDRESS = os.getenv('EMAIL_ADDRESS')
 
+
 persist_directory = os.path.join(settings.MEDIA_ROOT, 'chromadb')
 
 

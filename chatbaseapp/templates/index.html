@@ -6,9 +6,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>PDFCake.com - The Ultimate AI PDF Tool</title>
+    <title>SearchRTB.com - The Ultimate AI SERACH Tool</title>
 
-    <meta name="description" content="Search & Summarize Documents with AI. Cut your reading time in half — upload a PDF to get answers, summaries, translations, and citations in seconds." />
+    <meta name="description" content="descripttion" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{% static 'assets/img/favicon/favicon.ico' %}" />
@@ -34,6 +34,11 @@
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/libs/typeahead-js/typeahead.css' %}" />
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/libs/apex-charts/apex-charts.css' %}" />
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/libs/swiper/swiper.css' %}" />
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/libs/typeahead-js/typeahead.css' %}" />
+    <!-- Vendor -->
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/libs/formvalidation/dist/css/formValidation.min.css' %}" />
 
     <!-- Page CSS -->
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/css/pages/cards-statistics.css' %}" />
@@ -52,6 +57,7 @@
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/libs/rateyo/rateyo.css' %}" />
     <!-- Page CSS -->
     <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/css/pages/page-faq.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/vendor/css/pages/page-auth.css' %}" />
     <style>
       .logo {
         display: flex;
@@ -72,7 +78,7 @@
           height: 51px;
           width: 327px;
         }
-
+      
         .how-card {
           align-self: center;
         }
@@ -86,11 +92,11 @@
       .case-card {
         height: 20rem;
       }
-
+      
       .how-card {
         height: 29rem;
       }
-
+      
       .reveal {
         position: relative;
         opacity: 0;
@@ -98,7 +104,7 @@
       .reveal.active {
         opacity: 1;
       }
-
+      
       @keyframes fade-bottom {
         0% {
           transform: translateY(100px);
@@ -129,7 +135,7 @@
           opacity: 1;
         }
       }
-
+      
       .active.fade-bottom {
         animation: fade-bottom 0.5s ease-in;
       }
@@ -139,7 +145,29 @@
       .active.fade-right {
         animation: fade-right 1s ease-in;
       }
+      .login-box {
+        height: 100%;
+        left: 100%;
+        background-color: white;
+        border: grey 1px solid;
+        border-radius: 30px 0 0 30px;
+        z-index: 9999;
+        transition: transform 1s ease-in;
+      }
+      .close-button{
+        right: 30px;
+        top: 30px;
+        color: grey;
+      }
+      .close-button:hover{
+        color: #808080aa;
+      }
+      .close-button:active{
+        color: #606060;
+      }
     </style>
+
+    <script src="https://accounts.google.com/gsi/client" async></script>
   </head>
 
   <body>
@@ -176,7 +204,7 @@
                     </svg>
                   </span>
                 </span>
-                <span class="app-brand-text demo text-heading fw-bold">PDF CAKE</span>
+                <span class="app-brand-text demo text-heading fw-bold">SEARCH RTB</span>
               </a>
               <!-- /Logo -->
 
@@ -186,12 +214,6 @@
                   <span class="nav-link btn btn-text-secondary rounded-pill btn-icon style-switcher-toggle hide-arrow"><i class="mdi mdi-24px"></i></span>
                 </li>
                 <!-- / Style Switcher -->
-
-                <!-- User -->
-                <li class="nav-item">
-                  <a href="/documents" class="btn btn-primary">Upload Your PDF Now</a>
-                </li>
-                <!-- / User -->
               </ul>
             </div>
 
@@ -216,8 +238,8 @@
                     <div class="d-flex align-items-end row">
                       <div class="col-md-12 order-2 order-md-1 d-flex justify-content-center">
                         <div class="card-body d-flex flex-column gap-4" style="text-align: center;max-width: 780px;">
-                          <h4 class="card-title pb-xl-2 display-1 text-primary"><strong>Search & Understand Your PDFs with AI</strong></h4>
-                          <p class="mb-1 display-6" style="font-weight:400;">Reading hundreds of pages of documents can be tiring and boring. You can now ask questions, get summaries, find information, and more in seconds!</p>
+                          <h4 class="card-title pb-xl-2 display-1 text-primary"><strong>Search & Understand the Residential Tenancy Act of BC</strong></h4>
+                          <p class="mb-1 display-6" style="font-weight:400;">***Description***</p>
                           <div class="d-flex flex-column gap-3">
                             <span class="jq-ry-container mt-6">
                               <div class="jq-ry-group-wrapper">
@@ -267,14 +289,16 @@
                                 </div>
                               </div>
                             </span>
-                            <p class="mb-0">Used by Businesses, Scholars, Educators, and Experts</p>
-                            {% comment %} <div class="framer-1mnwiur" style="align-self: center;">
-                              <div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true">
-                                <img src="{% static 'assets/img/universities.webp' %}" alt="" srcset="https://framerusercontent.com/images/6G79MBZd8oyBdZ0bUPMprSBhje8.png?scale-down-to=512 512w, https://framerusercontent.com/images/6G79MBZd8oyBdZ0bUPMprSBhje8.png?scale-down-to=1024 1024w, https://framerusercontent.com/images/6G79MBZd8oyBdZ0bUPMprSBhje8.png 1584w" sizes="598px" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover;image-rendering:auto" />
-                              </div>
-                            </div> {% endcomment %}
-                            <a href="/documents" class="btn btn-primary btn-xl" style="align-self: center;">Upload Your PDF Now</a>
-                            <p>Free to use for the first PDF</p>
+                            <p class="mb-0">Used by Landlords and Tenants of British Columbia</p>
+                            {% if user.is_authenticated %}
+                              <!-- User is authenticated -->
+                              <a href="/chat-page" class="btn btn-primary btn-xl" style="align-self: center;">Get Started</a>
+                              <!-- Add authenticated user-specific content here -->
+                            {% else %}
+                              <!-- User is not authenticated -->
+                              <span class="btn btn-primary btn-xl" style="align-self: center;" onclick="openMenu()">Log In</span>
+                              <!-- Add login form or other authentication options here -->
+                            {% endif %}
                           </div>
                         </div>
                       </div>
@@ -282,504 +306,8 @@
                   </div>
                 </div>
                 <!-- / Main Card -->
-                
-                <!-- Use Cases Card -->
-                <div class="col-md-12 reveal fade-bottom">
-                  <div class="card d-flex flex-column justify-content-center" style="background-color: #00000000; box-shadow: none;">
-                    <div class="d-flex align-items-end row">
-                      <div class="col-md-12 order-2 order-md-1 d-flex justify-content-center">
-                        <div class="card-body d-flex flex-column gap-4" style="text-align: center;">
-                          <h4 class="card-title pb-xl-2 display-1 text-primary"><strong>Explore the World of Knowledge</strong></h4>
-                          <p class="mb-6 display-6" style="font-weight:400;display: inline-block; align-self: center;">Novels • Legal Contracts • Academic Research • User Guides • Educational Materials • Journal Articles • Financial Reports • Medical Literature • Government Documents • Technical Papers</p>
-                          <div class="row gy-4">
-                            <!-- Case Card -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                              <div class="card d-flex flex-column justify-content-center">
-                                <div class="d-flex align-items-end row">
-                                  <div class="col-md-12 order-2 order-md-1 d-flex p-4 case-card">
-                                    <div class="card-body d-flex flex-column justify-content-start gap-3" style="text-align: center;max-width: 780px;">
-                                      <div class="avatar avatar-xl" style="align-self: center;">
-                                        <div class="avatar-initial bg-label-primary rounded">
-                                          <i class="mdi mdi-book-outline mdi-36px"></i>
-                                        </div>
-                                      </div>
-                                      <h3 class="card-title mb-0 pb-xl-0 text-primary"><strong>Paper summarization</strong></h3>
-                                      <p class="mb-0" style="font-weight:400;">"Summarize the methods section of the paper."</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <!-- / case Card -->
-                            <!-- Case Card -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                              <div class="card d-flex flex-column justify-content-center">
-                                <div class="d-flex align-items-end row">
-                                  <div class="col-md-12 order-2 order-md-1 d-flex p-4 case-card">
-                                    <div class="card-body d-flex flex-column justify-content-start gap-3" style="text-align: center;max-width: 780px;">
-                                      <div class="avatar avatar-xl" style="align-self: center;">
-                                        <div class="avatar-initial bg-label-primary rounded">
-                                          <i class="mdi mdi-help-circle-outline mdi-36px"></i>
-                                        </div>
-                                      </div>
-                                      <h3 class="card-title mb-0 pb-xl-0 text-primary"><strong>Ask Questions</strong></h3>
-                                      <p class="mb-0" style="font-weight:400;">"Who does Scarlett marry with?"</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <!-- / case Card -->
-                            <!-- Case Card -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                              <div class="card d-flex flex-column justify-content-center">
-                                <div class="d-flex align-items-end row">
-                                  <div class="col-md-12 order-2 order-md-1 d-flex p-4 case-card">
-                                    <div class="card-body d-flex flex-column justify-content-start gap-3" style="text-align: center;max-width: 780px;">
-                                      <div class="avatar avatar-xl" style="align-self: center;">
-                                        <div class="avatar-initial bg-label-primary rounded">
-                                          <i class="mdi mdi-translate mdi-36px"></i>
-                                        </div>
-                                      </div>
-                                      <h3 class="card-title mb-0 pb-xl-0 text-primary"><strong>Translate 90+ languages</strong></h3>
-                                      <p class="mb-0" style="font-weight:400;">"What is this document about? Can you translate it into Spanish?"</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <!-- / case Card -->
-                            <!-- Case Card -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                              <div class="card d-flex flex-column justify-content-center">
-                                <div class="d-flex align-items-end row">
-                                  <div class="col-md-12 order-2 order-md-1 d-flex p-4 case-card">
-                                    <div class="card-body d-flex flex-column justify-content-start gap-3" style="text-align: center;max-width: 780px;">
-                                      <div class="avatar avatar-xl" style="align-self: center;">
-                                        <div class="avatar-initial bg-label-primary rounded">
-                                          <i class="mdi mdi-bookmark-multiple-outline mdi-36px"></i>
-                                        </div>
-                                      </div>
-                                      <h3 class="card-title mb-0 pb-xl-0 text-primary"><strong>Citation retrieval</strong></h3>
-                                      <p class="mb-0" style="font-weight:400;">"Find a quote about how technology affects students."</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <!-- / case Card -->
-                            <!-- Case Card -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                              <div class="card d-flex flex-column justify-content-center">
-                                <div class="d-flex align-items-end row">
-                                  <div class="col-md-12 order-2 order-md-1 d-flex p-4 case-card">
-                                    <div class="card-body d-flex flex-column justify-content-start gap-3" style="text-align: center;max-width: 780px;">
-                                      <div class="avatar avatar-xl" style="align-self: center;">
-                                        <div class="avatar-initial bg-label-primary rounded">
-                                          <i class="mdi mdi-magnify-expand mdi-36px"></i>
-                                        </div>
-                                      </div>
-                                      <h3 class="card-title mb-0 pb-xl-0 text-primary"><strong>Keyword-free searching</strong></h3>
-                                      <p class="mb-0" style="font-weight:400;">"Review this document and list any clauses related to termination."</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <!-- / case Card -->
-                            <!-- Case Card -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                              <div class="card d-flex flex-column justify-content-center">
-                                <div class="d-flex align-items-end row">
-                                  <div class="col-md-12 order-2 order-md-1 d-flex p-4 case-card">
-                                    <div class="card-body d-flex flex-column justify-content-start gap-3" style="text-align: center;max-width: 780px;">
-                                      <div class="avatar avatar-xl" style="align-self: center;">
-                                        <div class="avatar-initial bg-label-primary rounded">
-                                          <i class="mdi mdi-book-open-page-variant-outline mdi-36px"></i>
-                                        </div>
-                                      </div>
-                                      <h3 class="card-title mb-0 pb-xl-0 text-primary"><strong>Study question generation</strong></h3>
-                                      <p class="mb-0" style="font-weight:400;">"Can you create some study questions about mitosis?"</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <!-- / case Card -->
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- / Use Cases Card -->
-
-                <!-- How to Card -->
-                <div class="col-md-12 reveal fade-bottom">
-                  <div class="card d-flex flex-column justify-content-center" style="background-color: #00000000; box-shadow: none;">
-                    <div class="d-flex align-items-end row">
-                      <div class="col-md-12 order-2 order-md-1 d-flex justify-content-center">
-                        <div class="card-body d-flex flex-column gap-4" style="text-align: center;">
-                          <h4 class="card-title pb-xl-2 display-1 text-primary"><strong>How It Works</strong></h4>
-                          <div class="row gy-4 justify-content-center">
-                            <!-- Step 1: Log in -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                              <div class="card d-flex flex-column justify-content-center">
-                                <div class="d-flex align-items-end row">
-                                  <div class="col-md-12 order-2 order-md-1 d-flex p-4 how-card">
-                                    <div class="card-body d-flex flex-column justify-content-start gap-3" style="text-align: center;max-width: 780px;">
-                                      <div style="align-self: center;">
-                                        <img src="{% static 'assets/img/screen_1_0.png' %}" alt="Upload documents" style="height: 200px;">
-                                      </div>
-                                      <h3 class="card-title mb-0 pb-xl-0 text-primary"><strong>Step 1: Log in</strong></h3>
-                                      <p class="mb-0" style="font-weight:400;">Sign up or sign in using your Gmail or email account.</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            
-                            <!-- Step 2: Upload PDFs -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                              <div class="card d-flex flex-column justify-content-center">
-                                <div class="d-flex align-items-end row">
-                                  <div class="col-md-12 order-2 order-md-1 d-flex p-4 how-card">
-                                    <div class="card-body d-flex flex-column justify-content-start gap-3" style="text-align: center;max-width: 780px;">
-                                      <div style="align-self: center;">
-                                        <img src="{% static 'assets/img/screen_2_0.png' %}" alt="Ask Questions" style="height: 200px;">
-                                      </div>
-                                      <h3 class="card-title mb-0 pb-xl-0 text-primary"><strong>Step 2: Upload PDFs</strong></h3>
-                                      <p class="mb-0" style="font-weight:400;">Upload your PDF files to PDFCake.com.</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            
-                            <!-- Step 3: Get Answers Instantly -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                              <div class="card how-card d-flex flex-column justify-content-center">
-                                <div class="d-flex align-items-end row">
-                                  <div class="col-md-12 order-2 order-md-1 d-flex p-4 how-card">
-                                    <div class="card-body d-flex flex-column justify-content-start gap-3" style="text-align: center;max-width: 780px;">
-                                      <div style="align-self: center;">
-                                        <img src="{% static 'assets/img/screen_3_0.png' %}" alt="Get Answers" style="height: 200px;">
-                                      </div>
-                                      <h3 class="card-title mb-0 pb-xl-0 text-primary"><strong>Step 3: Get Answers Instantly</strong></h3>
-                                      <p class="mb-0" style="font-weight:400;">Ask questions about your documents and instantly receive answers, summaries, translations, and quotes with page citations.</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- / How to Card -->
-                <!-- Loved Card -->
-                <!-- Testimonial Section -->
-                <div class="col-md-12 reveal fade-bottom">
-                  <div class="card d-flex flex-column justify-content-center" style="background-color: #00000000; box-shadow: none;">
-                    <div class="d-flex align-items-end row">
-                      <div class="col-md-12 order-2 order-md-1 d-flex justify-content-center">
-                        <div class="card-body d-flex flex-column gap-4" style="text-align: center;">
-                          <h4 class="card-title pb-xl-2 display-1 "><p class="mb-0 display-6" style="font-weight:400; align-self: center;"><strong>HAPPY CLIENTS</strong></p><strong class="text-primary">Satisfied Customers</strong></h4>
-                          <div class="row gy-3 justify-content-center">
-                            <!-- Testimonial Card -->
-                            <div class="col-12 col-md-4">
-                              <div class="card mb-3" style="text-align: left;">
-                                <div class="card-header">
-                                  <div class="d-flex align-items-start">
-                                    <div class="d-flex align-items-start">
-                                      <div class="avatar me-3">
-                                        <img src="{% static 'assets/img/user1.webp' %}" alt="Avatar" class="rounded-circle">
-                                      </div>
-                                      <div class="me-2 mt-2">
-                                        <h5 class="mb-1">
-                                          <span class="stretched-link text-heading">Ewan R.</span>
-                                        </h5>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="card-body">
-                                  <p class="mb-0">🚀 AI Tool Today at Company 🚀</p>
-                                  <p class="mb-0">Amazing Product is a fantastic tool for boosting productivity. It has both free and premium tiers, so you can choose the features that suit your needs.</p>
-                                  <p class="mb-0">👉 pdfcake.com</p>
-                                </div>
-                              </div>
-                              <div class="card mb-3" style="text-align: left;">
-                                <div class="card-header">
-                                  <div class="d-flex align-items-start">
-                                    <div class="d-flex align-items-start">
-                                      <div class="avatar me-3">
-                                        <img src="{% static 'assets/img/user2.webp' %}" alt="Avatar" class="rounded-circle">
-                                      </div>
-                                      <div class="me-2 mt-2">
-                                        <h5 class="mb-1">
-                                          <span class="stretched-link text-heading">Dmitry Danual</span>
-                                        </h5>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="card-body">
-                                  <p class="mb-0">Amazing Product is a helpful tool that simplifies complex tasks. It's like having a personal assistant for your documents and files.</p>
-                                </div>
-                              </div>
-                              <div class="card" style="text-align: left;">
-                                <div class="card-header">
-                                  <div class="d-flex align-items-start">
-                                    <div class="d-flex align-items-start">
-                                      <div class="avatar me-3">
-                                        <img src="{% static 'assets/img/user3.webp' %}" alt="Avatar" class="rounded-circle">
-                                      </div>
-                                      <div class="me-2 mt-2">
-                                        <h5 class="mb-1">
-                                          <span class="stretched-link text-heading">Heike Haas</span>
-                                        </h5>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="card-body">
-                                  <p class="mb-0">I'm impressed with the level of AI advancement in today's tools. Amazing Product takes it to another level.</p>
-                                  <p class="mb-0">Please visit pdfcake.com for more information.</p>
-                                  <p class="mb-0">With Amazing Product, you can easily perform complex tasks and streamline your workflow.</p>
-                                  <p class="mb-0">Upload files or documents and let the AI assist you.</p>
-                                </div>
-                              </div>
-                            </div>
-                            <!-- / Testimonial Card -->
-                            <!-- Testimonial Card -->
-                            <div class="col-12 col-md-4">
-                              <div class="card mb-3" style="text-align: left;">
-                                <div class="card-header">
-                                  <div class="d-flex align-items-start">
-                                    <div class="d-flex align-items-start">
-                                      <div class="avatar me-3">
-                                        <img src="{% static 'assets/img/user4.webp' %}" alt="Avatar" class="rounded-circle">
-                                      </div>
-                                      <div class="me-2 mt-2">
-                                        <h5 class="mb-1">
-                                          <span class="stretched-link text-heading">Emily Chen</span>
-                                        </h5>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="card-body">
-                                  <p class="mb-0">Looking to enhance your reading speed?</p><br>
-                                  <p class="mb-0">With the help of AI, PDF Cake can revolutionize your reading experience by enabling you to read a 50-page document in just 10 seconds!</p>
-                                  <br>
-                                  <p class="mb-0">Simply upload your document and ask any question. PDF Cake will provide you with quick answers, boosting your productivity.</p>
-                                  <br>
-                                  <p class="mb-0">Here's how it works:</p>
-                                  <ol>
-                                    <li>Upload a PDF: Whether it's a book, research paper, legal document, academic journal, textbook, or instruction manual, PDF Cake supports them all.</li>
-                                    <li>Ask anything about it: PDF Cake acts as your AI personal assistant, capable of explaining concepts, generating summaries, finding quotes, providing citations, writing blog and LinkedIn posts, generating study questions, and more.</li>
-                                    <li>Get instant answers: PDF Cake swiftly finds the information you need and provides accurate answers or generates content with citations, all within seconds.</li>
-                                  </ol>
-                                  <p class="mb-0">Save valuable time by trying PDF Cake for free at pdfcake.com!</p>
-                                </div>
-                              </div>
-                            </div>
-                            <!-- / Testimonial Card -->
-                            <!-- Testimonial Card -->
-                            <div class="col-12 col-md-4">
-                              <div class="card mb-3" style="text-align: left;">
-                                <div class="card-header">
-                                  <div class="d-flex align-items-start">
-                                    <div class="d-flex align-items-start">
-                                      <div class="avatar me-3">
-                                        <img src="{% static 'assets/img/user5.webp' %}" alt="Avatar" class="rounded-circle">
-                                      </div>
-                                      <div class="me-2 mt-2">
-                                        <h5 class="mb-1">
-                                          <span class="stretched-link text-heading">Richard	Newman
-                                          </span>
-                                        </h5>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="card-body">
-                                  <p class="mb-0">PDF Cake is an amazing tool for students and professionals alike.</p>
-                                  <p class="mb-0">You can easily upload your PDF documents and get accurate answers to any questions within them.</p>
-                                  <p class="mb-0">It's like having a personal assistant dedicated to your academic or work-related needs.</p>
-                                </div>
-                              </div>
-                              <div class="card mb-3" style="text-align: left;">
-                                <div class="card-header">
-                                  <div class="d-flex align-items-start">
-                                    <div class="d-flex align-items-start">
-                                      <div class="avatar me-3">
-                                        <img src="{% static 'assets/img/user6.webp' %}" alt="Avatar" class="rounded-circle">
-                                      </div>
-                                      <div class="me-2 mt-2">
-                                        <h5 class="mb-1">
-                                          <span class="stretched-link text-heading">Sophie Coleman</span>
-                                        </h5>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="card-body">
-                                  <p class="mb-0">PDF Cake: Boost Your Productivity!</p>
-                                  <p class="mb-0">Experience the ultimate productivity companion - PDF Cake. Unleash its power by effortlessly uploading your PDFs and witness how it unlocks answers to your burning questions within the document with precision and efficiency.</p>
-                                  <p class="mb-0">Think of it as your personal research assistant, custom-made to skyrocket your academic or professional endeavors. And the best part? It's completely free!</p>
-                                </div>
-                              </div>
-                            </div>
-                            <!-- / Testimonial Card -->
-                            
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- / Loved Card -->
-                <!-- Global Reach Card -->
-                <div class="col-md-12 reveal fade-bottom">
-                  <div class="card d-flex flex-column justify-content-center" style="background-color: #00000000; box-shadow: none;">
-                    <div class="d-flex align-items-end row">
-                      <div class="col-md-12 order-2 order-md-1 d-flex justify-content-center">
-                        <div class="card-body d-flex flex-column gap-4" style="text-align: center;">
-                          <h4 class="card-title pb-xl-2 display-1 text-primary"><strong>Accessible in 90+ Languages</strong></h4>
-                          <p class="mb-6 display-6" style="font-weight:400;max-width: 780px;display: inline-block; align-self: center;">Join thousands of researchers, PhDs, academics, and professionals from around the globe who rely on PDF Cake.</p>
-                          <img src="{% static 'assets/img/world.webp' %}" alt="world map" srcset="" style="border: var(--bs-card-border-width) solid var(--bs-card-border-color); border-radius: var(--bs-card-border-radius);">
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- / Global Reach Card -->
-                <!-- FAQ Card -->
-                <div class="col-md-12 reveal fade-bottom">
-                  <div class="card d-flex flex-column justify-content-center" style="background-color: #00000000; box-shadow: none;">
-                    <div class="d-flex align-items-end row">
-                      <div class="col-md-12 order-2 order-md-1 d-flex justify-content-center">
-                        <div class="card-body d-flex flex-column gap-4" style="text-align: center;">
-                          <h4 class="card-title pb-xl-2 display-1"><p class="mb-2 display-6" style="font-weight:400;align-self: center;">Frequently Asked Questions</p><strong class="text-primary">FAQ</strong></h4>
-                          <!-- FAQ's -->
-                          <div class="col-lg-9 col-md-8 col-12" style="align-self: center; text-align: left;">
-                            <div class="tab-content p-0">
-                              <div class="tab-pane fade show active" id="payment" role="tabpanel">
-                                <div id="accordionPayment" class="accordion">
-                                  <div class="accordion-item">
-                                    <h2 class="accordion-header">
-                                      <button
-                                        class="accordion-button"
-                                        type="button"
-                                        data-bs-toggle="collapse"
-                                        aria-expanded="true"
-                                        data-bs-target="#accordionPayment-1"
-                                        aria-controls="accordionPayment-1">
-                                        <strong>How can I utilize PDFCake?</strong>
-                                      </button>
-                                    </h2>
-                
-                                    <div id="accordionPayment-1" class="accordion-collapse collapse">
-                                      <div class="accordion-body">
-                                        PDF Cake can be used for various purposes with your PDFs. You can ask questions, review documents, find information, and more in seconds.  It saves you hours of scrolling and allows you to understand documents deeply in minutes.  Try it for free yourself.
-                                      </div>
-                                    </div>
-                                  </div>
-                
-                                  <div class="accordion-item">
-                                    <h2 class="accordion-header">
-                                      <button
-                                        class="accordion-button collapsed"
-                                        type="button"
-                                        data-bs-toggle="collapse"
-                                        data-bs-target="#accordionPayment-2"
-                                        aria-controls="accordionPayment-2">
-                                        <strong>What kind of questions should I ask?</strong>
-                                      </button>
-                                    </h2>
-                                    <div id="accordionPayment-2" class="accordion-collapse collapse">
-                                      <div class="accordion-body">
-                                        Feel free to ask any question you want! We are here to provide answers and assist you with any type of question.  Common questions include: "Can you summarize this document?" and "Give me the big takeaways from this document".
-                                      </div>
-                                    </div>
-                                  </div>
-                
-                                  <div class="accordion-item">
-                                    <h2 class="accordion-header">
-                                      <button
-                                        class="accordion-button collapsed"
-                                        type="button"
-                                        data-bs-toggle="collapse"
-                                        data-bs-target="#accordionPayment-3"
-                                        aria-controls="accordionPayment-3">
-                                        <strong>Does PDFCake support different languages?</strong>
-                                      </button>
-                                    </h2>
-                                    <div id="accordionPayment-3" class="accordion-collapse collapse">
-                                      <div class="accordion-body">
-                                        Yes, PDF Cake works with 90+ languages. You can upload documents in different languages, ask questions in various languages, and even translate between different languages.
-                                      </div>
-                                    </div>
-                                  </div>
-                
-                                  <div class="accordion-item">
-                                    <h2 class="accordion-header">
-                                      <button
-                                        class="accordion-button collapsed"
-                                        type="button"
-                                        data-bs-toggle="collapse"
-                                        data-bs-target="#accordionPayment-4"
-                                        aria-controls="accordionPayment-4">
-                                        <strong>Is the information provided accurate?</strong>
-                                      </button>
-                                    </h2>
-                                    <div id="accordionPayment-4" class="accordion-collapse collapse">
-                                      <div class="accordion-body">
-                                        PDFCake generates answers based on the content of the document you upload. If it's a legal document, our AI utilizes information from that document to provide accurate responses and find relevant information.  It is accurate and uses the latest AI technology to be your partner to increase productivity and allow you to learn better.
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <!-- /FAQ's -->
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- / FAQ Card -->
               </div>
             </div>
-
-            <!-- Footer -->
-            <footer class="content-footer footer bg-footer-theme">
-              <div class="container-xxl">
-                <div class="footer-container d-flex align-items-center justify-content-between p-3 flex-md-row flex-column">
-                  <div class="mb-2 mb-md-0" style="text-align: center;">
-                    ©<script>
-                       document.write(new Date().getFullYear())
-                     </script>, <span class="d-none d-sm-inline">made with <span class="text-danger">❤️</span></span> by
-                    <a href="/"  class="footer-link fw-medium">PDF CAKE</a>
-                  </div>
-                  <div class="d-flex gap-2 gap-sm-4 justify-content-center" style="text-align: center; flex-wrap: wrap;">
-                    <a href="/pricing" class="footer-link">Pricing</a>
-                    {% comment %} <a href="/blog" class="footer-link">Blog</a>
-                    <a href="/faq"  class="footer-link">FAQ</a>
-                    <a href="/contact"  class="footer-link">Contact</a>
-                    <a href="/about"  class="footer-link">About</a> {% endcomment %}
-                  </div>
-                </div>
-              </div>
-            </footer>
-            <!-- / Footer -->
-
-            <div class="content-backdrop fade"></div>
           </div>
           <!-- Content wrapper -->
         </div>
@@ -791,6 +319,59 @@
 
       <!-- Drag Target Area To SlideIn Menu On Small Screens -->
       <div class="drag-target"></div>
+
+      <!-- Login -->
+      <div class="d-flex col-12 col-lg-5 col-xl-4 align-items-center authentication-bg position-fixed py-sm-5 px-5 py-4 login-box">
+        <div class="position-absolute close-button" style="right: 30px; top: 30px;" onclick="closeMenu()"><span class="mdi mdi-close mdi-48px"></span></div>
+        <div class="w-px-400 mx-auto pt-5 pt-lg-0">
+          <h4 class="mb-2 fw-semibold">Welcome! 👋</h4>
+          <p class="mb-4">Please sign-in to your account and start the adventure</p>
+          <form id="formAuthentication" class="mb-3" action="/login" method="POST">
+            {% csrf_token %}
+            <div class="form-floating form-floating-outline mb-3">
+              <input type="text" class="form-control" id="email" name="email" placeholder="Enter your email" autofocus />
+              <label for="email">Email</label>
+            </div>
+            <div class="mb-3">
+              <div class="form-password-toggle">
+                <div class="input-group input-group-merge">
+                  <div class="form-floating form-floating-outline">
+                    <input type="password" id="password" class="form-control" name="password" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" aria-describedby="password" />
+                    <label for="password">Password</label>
+                  </div>
+                  <span class="input-group-text cursor-pointer"><i class="mdi mdi-eye-off-outline"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="mb-3 d-flex justify-content-between">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="remember-me" />
+                <label class="form-check-label" for="remember-me">Remember Me</label>
+              </div>
+              {% comment %} <a href="auth-forgot-password-cover.html" class="float-end mb-1"><span>Forgot Password?</span></a> {% endcomment %}
+            </div>
+            {% if error %}
+              <p class="mb-4 text-danger" style="
+              font-style: italic;
+            ">Error : {{ error }}!</p>
+            {% endif %}
+
+            <input type="hidden" name="redirect" value="{{ redirect }}" />
+            <button class="btn btn-primary d-grid w-100 mb-3">Sign in</button>
+            <div>
+              <!-- Sign In With Google button with HTML data attributes API -->
+              <div id="g_id_onload" data-client_id="{{ google_client_id }}" data-context="signin" data-ux_mode="popup" data-login-url="/" data-callback="handleCredentialResponse" data-auto_prompt="false"></div>
+
+              <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="large" data-logo_alignment="center"></div>
+            </div>
+          </form>
+          <p class="text-center mt-2">
+            <span>New on our platform?</span>
+            <a href="/register"><span>Create an account</span></a>
+          </p>
+        </div>
+      </div>
+      <!-- /Login -->
     </div>
 
     <!-- / Layout wrapper -->
@@ -818,61 +399,35 @@
     <script src="{% static 'assets/js/dashboards-analytics.js' %}"></script>
     <script src="{% static 'assets/vendor/libs/toastr/toastr.js' %}"></script>
     <script>
-      $(document).ready(function () {
-        errorMessage = '{{error}}'
-        warningMessage = '{{warning}}'
-        successMessage = '{{success}}'
-        infoMessage = '{{info}}'
-      
-        if (errorMessage.length > 0) alert('error', errorMessage)
-        if (warningMessage.length > 0) alert('warning', warningMessage)
-        if (successMessage.length > 0) alert('success', successMessage)
-        if (infoMessage.length > 0) alert('info', infoMessage)
-      
-        var csrftoken = jQuery('[name=csrfmiddlewaretoken]').val()
-      
-        var INDEX = 0
-        $('#chat-submit').click(function (e) {
-          e.preventDefault()
-          var msg = $('#chat-input').val()
-          if (msg.trim() == '') {
-            return false
-          }
-          generate_message(msg, 'self')
-      
-          $.ajax({
-            type: 'POST',
-            url: '/chat',
-            headers: {
-              'X-CSRFToken': csrftoken
-            },
-            data: { history: 'first chat', question: msg },
-            success: function (res) {
-              generate_message(res, 'user')
-            }
-          })
-        })
-      })
-
       function reveal() {
-        var reveals = document.querySelectorAll(".reveal");
+        var reveals = document.querySelectorAll('.reveal')
         for (var i = 0; i < reveals.length; i++) {
-          var windowHeight = window.innerHeight;
-          var elementTop = reveals[i].getBoundingClientRect().top;
-          var elementVisible = 150;
+          var windowHeight = window.innerHeight
+          var elementTop = reveals[i].getBoundingClientRect().top
+          var elementVisible = 150
           if (elementTop < windowHeight - elementVisible) {
-            reveals[i].classList.add("active");
+            reveals[i].classList.add('active')
           } else {
-            reveals[i].classList.remove("active");
+            reveals[i].classList.remove('active')
           }
         }
       }
-
-      window.addEventListener("scroll", reveal);
-
+      
+      window.addEventListener('scroll', reveal)
+      
       // To check the scroll position on page load
-      reveal();
+      reveal()
     </script>
+    <!-- Vendors JS -->
+    <script src="{% static 'assets/vendor/libs/formvalidation/dist/js/FormValidation.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/libs/formvalidation/dist/js/plugins/Bootstrap5.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/libs/formvalidation/dist/js/plugins/AutoFocus.min.js' %}"></script>
+
+    <!-- Main JS -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+    <!-- Page JS -->
+    <script src="{% static 'assets/js/pages-auth.js' %}"></script>
     <script>
       let alert = (type, message) => {
         var shortCutFunction = type, // 'success', 'warning', 'error', 'info'
@@ -904,6 +459,78 @@
       
         var $toast = toastr[shortCutFunction](msg, title) // Wire up an event handler to a button in the toast, if it exists
         $toastlast = $toast
+      }
+      $(document).ready(function () {
+        errorMessage = '{{error}}'
+        warningMessage = '{{warning}}'
+        successMessage = '{{success}}'
+        infoMessage = '{{info}}'
+      
+        if (errorMessage.length > 0) alert('error', errorMessage)
+        if (warningMessage.length > 0) alert('warning', warningMessage)
+        if (successMessage.length > 0) alert('success', successMessage)
+        if (infoMessage.length > 0) alert('info', infoMessage)
+      })
+    </script>
+    <script>
+      // Credential response handler function
+      
+      function handleCredentialResponse(response) {
+        if (!response.credential) return
+        var csrftoken = jQuery('[name=csrfmiddlewaretoken]').val()
+        fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${response.credential}`)
+          .then((response) => response.json())
+          .then((data) => {
+            // Post JWT token to server-side
+            fetch('/google_login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrftoken },
+              body: JSON.stringify({ email: data.email })
+            })
+              .then((response) => response.json())
+              .then((data) => {
+                if (data.success) {
+                  redirect = '{{redirect}}'
+                  location.href = redirect.length > 0 ? redirect : data.to
+                }
+              })
+              .catch(console.error)
+          })
+      }
+      let loginBoxWidth = 0;
+
+      function processMenu() {
+        const element = document.querySelector('.login-box');
+        if(element.classList.contains('active')){
+          openMenu()
+        } else {
+          closeMenu()
+        }
+      }
+
+      $(document).ready(() => {
+        const element = document.querySelector('.login-box');
+        loginBoxWidth = element.clientWidth;
+        processMenu()
+
+      })
+
+      window.addEventListener("resize", () => {
+        const element = document.querySelector('.login-box');
+        loginBoxWidth = element.clientWidth;
+        processMenu()
+      })
+
+      function openMenu() {
+        const element = document.querySelector('.login-box');
+        element.classList.add('active');
+        element.style.transform = `translate(-${loginBoxWidth}px, 0)`;
+      }
+      
+      function closeMenu() {
+        const element = document.querySelector('.login-box');
+        element.classList.remove('active');
+        element.style.transform = `translate(0, 0)`;
       }
     </script>
   </body>

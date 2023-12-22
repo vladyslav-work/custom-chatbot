@@ -25,48 +25,6 @@ PORKBUN_PASSWORD = os.getenv('PORKBUN_PASSWORD')
 EMAIL_ADDRESS = os.getenv('EMAIL_ADDRESS')
 
 
-# Log in.
-def login_view(request):
-    error_message = ""
-    if request.method == 'POST':
-        email = request.POST.get('email')
-        password = request.POST.get('password')
-        user = authenticate(username=email, password=password)
-        print(user)
-        if user:
-            login(request, user)
-            # replace home with your app's home page url
-            url = request.POST.get('redirect')
-            return redirect(url if url else '/', {'username': email})
-        else:
-            error_message = "Invalid email or password"
-            return render(request, 'auth-login-cover.html', {'error':error_message})
-    next_url = request.GET.get('next')
-    redirect_url = next_url if next_url else '/'
-    return render(request, 'auth-login-cover.html', {'redirect':redirect_url, 'google_client_id': GOOGLE_CLIENT_ID})
-
-
-# Register.
-def register_view(request):
-    error_message = ""
-    if request.method == 'POST':
-        email = request.POST.get('email')
-        password = request.POST.get('password')
-        # Check if username already exists
-        if User.objects.filter(email=email).exists():
-            return render(request, 'auth-register-cover.html', {"error": "Email already exists"})
-        # send confirm mail
-        token = generate_jwt_token(email, password)
-        send_verify_mail(email, token)
-        verification = Verification(email = email, password= password)
-        verification.save()
-
-        message = f"Account activation link sent to your email address: {email} <br>Please follow the link inside to continue."
-        
-        return render(request, 'verify.html', {'message': message, 'verification_id':verification.id})
-    return render(request, 'auth-register-cover.html', {'api': OPENAI_API_KEY})
-
-
 # verify email
 def verify_email(request, token):
     try:
@@ -81,7 +39,6 @@ def verify_email(request, token):
             last_name = request.POST.get('last_name')
             user.first_name = first_name if first_name else ''
             user.last_name = last_name if last_name else ''
-
             # Save the user object
             user.save()
         else:
@@ -89,12 +46,12 @@ def verify_email(request, token):
         login(request, user)
         return redirect('/pricing')
     except jwt.ExpiredSignatureError:
-        message = 'Your verification link is expiered. Please sign up again'
-        return render(request, 'verify.html', {'message': message})
+        message = 'Your verification link is expired. Please sign up again'
+        return render(request, 'index.html', {'error': message, 'google_client_id': GOOGLE_CLIENT_ID})
     except jwt.InvalidTokenError:
         # Handle invalid token
         message = 'Your verification link is invalid. Please sign up again'
-        return render(request, 'verify.html', {'message': message})
+        return render(request, 'index.html', {'error': message, 'google_client_id': GOOGLE_CLIENT_ID})
     
 
 # Google Login.
@@ -104,7 +61,7 @@ def google_login(request):
         email = body.get('email')
         # Check if username already exists
         user = None
-        to = '/documents'
+        to = '/chat_page'
         if User.objects.filter(email=email).exists():
             user = User.objects.get(email=email)
         else:
@@ -118,9 +75,8 @@ def google_login(request):
 
             # Save the user object
             user.save()
-            to = 'pricing'
         login(request, user)
-        return JsonResponse({'success': 'Google login successeed', 'to':to}, status=200)
+        return JsonResponse({'success': 'Google login succeeded', 'to': to}, status=200)
     return JsonResponse({'error': 'Invalid request.'}, status=400)
 
 
@@ -133,8 +89,29 @@ def log_out(request):
 # index page
 def index(request):
     # print('promotion', get_promotion_code())
-    return render(request, 'index.html')
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        # Check if username already exists
+        if User.objects.filter(email=email).exists():
+            user = authenticate(username=email, password=password)
+            print(user)
+            if user:
+                login(request, user)
+                return redirect('/chat_page', {'username': email})
+            else:
+                error_message = "Invalid email or password"
+                return render(request, 'index.html', {'error':error_message, 'google_client_id': GOOGLE_CLIENT_ID})
+        # send confirm mail
+        token = generate_jwt_token(email, password)
+        send_verify_mail(email, token)
+        verification = Verification(email = email, password= password)
+        verification.save()
 
+        message = f"Account activation link sent to your email address: {email} <br>Please follow the link inside to continue."
+        
+        return render(request, 'index.html', {'info':message, 'google_client_id': GOOGLE_CLIENT_ID})
+    return render(request, 'index.html', {'google_client_id': GOOGLE_CLIENT_ID})
 
 
 # chat page

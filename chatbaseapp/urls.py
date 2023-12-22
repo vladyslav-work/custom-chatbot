@@ -7,8 +7,6 @@ from django.views.decorators.csrf import csrf_exempt
 app_name = 'chatbase'
 
 urlpatterns = [
-    path('login', views.login_view, name='login_page'),
-    path('register', views.register_view, name='login_page'),
     path('', views.index, name='index'),
     path('logout', views.log_out, name="log_out"),
     path('chatpage', views.chat_page, name='chatpage'),
