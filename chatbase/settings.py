@@ -80,7 +80,7 @@ WSGI_APPLICATION = 'chatbase.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'searchrtb',
+        'NAME': 'chatbase',
         'USER': 'root',
         # 'PASSWORD': 'password',
         'PASSWORD': '',
