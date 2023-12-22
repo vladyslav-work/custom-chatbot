@@ -104,7 +104,8 @@ def index(request):
                 return render(request, 'index.html', {'error':error_message, 'google_client_id': GOOGLE_CLIENT_ID})
         # send confirm mail
         token = generate_jwt_token(email, password)
-        send_verify_mail(email, token)
+        sent = send_verify_mail(email, token)
+        print('sent', sent)
         verification = Verification(email = email, password= password)
         verification.save()
 
