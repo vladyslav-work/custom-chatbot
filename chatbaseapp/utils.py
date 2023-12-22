@@ -72,7 +72,8 @@ def send_verify_mail(user_email, token):
         server.sendmail(sender_email, receiver_email, message.as_string())
         server.quit()
         return True
-    except:
+    except Exception as e:
+        print('sent error', e)
         return False
 
 
