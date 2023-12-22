@@ -3,7 +3,7 @@ from django.shortcuts import render
 from django.contrib.auth import logout, login, authenticate
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
-from .models import (Document, User, Billing, Product, Chat, Verification)
+from .models import (User, Verification)
 import os
 from datetime import datetime
 from django.conf import settings
