@@ -61,7 +61,7 @@ def google_login(request):
         email = body.get('email')
         # Check if username already exists
         user = None
-        to = '/chat_page'
+        to = '/chatpage'
         if User.objects.filter(email=email).exists():
             user = User.objects.get(email=email)
         else:
@@ -98,7 +98,7 @@ def index(request):
             print(user)
             if user:
                 login(request, user)
-                return redirect('/chat_page', {'username': email})
+                return redirect('/chatpage', {'username': email})
             else:
                 error_message = "Invalid email or password"
                 return render(request, 'index.html', {'error':error_message, 'google_client_id': GOOGLE_CLIENT_ID})
