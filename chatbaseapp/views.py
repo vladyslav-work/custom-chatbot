@@ -109,7 +109,7 @@ def index(request):
         verification = Verification(email = email, password= password)
         verification.save()
 
-        message = f"Account activation link sent to your email address: {email} <br>Please follow the link inside to continue."
+        message = f"Account activation link sent to your email address: {email}. Please follow the link inside to continue."
         
         return render(request, 'index.html', {'info':message, 'google_client_id': GOOGLE_CLIENT_ID})
     return render(request, 'index.html', {'google_client_id': GOOGLE_CLIENT_ID})
