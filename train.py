@@ -25,7 +25,7 @@ def delete_folder_contents(folder_path):
 # Create chromdb for each document when uploading
 def read():
     db_path = os.path.join(persist_directory, 'chroma.sqlite3')
-    temp_path = os.path.join(persist_directory, 'temp')
+    temp_path = "/home/ubuntu/custom-chatbot/media/temp"
     if not os.path.exists(persist_directory):
         os.makedirs(persist_directory)
     if not os.path.exists(temp_path):
