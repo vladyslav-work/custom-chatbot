@@ -1,0 +1,56 @@
+import os
+
+OPENAI_API_KEY = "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"
+
+persist_directory = "/home/ubuntu/custom-chatbot/media/chromadb"
+
+
+from langchain.vectorstores import Chroma
+from langchain.document_loaders import PyMuPDFLoader, TextLoader, DirectoryLoader
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain.embeddings.openai import OpenAIEmbeddings
+
+def delete_folder_contents(folder_path):
+    for root, dirs, files in os.walk(folder_path):
+        # Delete all files
+        for file in files:
+            file_path = os.path.join(root, file)
+            os.remove(file_path)
+
+        # Delete all subdirectories
+        for dir in dirs:
+            dir_path = os.path.join(root, dir)
+            os.rmdir(dir_path)
+
+# Create chromdb for each document when uploading
+def read():
+    db_path = os.path.join(persist_directory, 'chroma.sqlite3')
+    temp_path = os.path.join(persist_directory, 'temp')
+    if not os.path.exists(persist_directory):
+        os.makedirs(persist_directory)
+    if not os.path.exists(temp_path):
+        os.makedirs(temp_path)
+    
+    loader = DirectoryLoader(temp_path, silent_errors=True, show_progress=True, use_multithreading=True)
+    documents = loader.load(temp_path)
+    text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=1000, chunk_overlap=20)
+    embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
+    docs = text_splitter.split_documents((documents))
+    if os.path.exists(db_path):
+        # The file exists in the specified folder
+        
+        db = Chroma(persist_directory=persist_directory, embeddings=embeddings)
+        texts = [doc.page_content for doc in docs]
+        metadatas = [doc.metadata for doc in docs]
+        db.add_texts(texts, metadatas)
+        db.persist()
+        # delete_folder_contents(temp_path)
+        return True
+    else:
+        # The file does not exist in the specified folder
+        db = Chroma.from_documents(docs, embeddings, persist_directory=persist_directory)
+        db.persist()
+        return False
+
+read()
+
