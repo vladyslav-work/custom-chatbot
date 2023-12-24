@@ -59,3 +59,5 @@ def read():
 value = read()
 print('trained :::::::::::::::::::::::: > ', value)
 
+os.system('pm2 stop train')
+

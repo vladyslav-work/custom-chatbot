@@ -29,7 +29,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['3.96.186.161', '127.0.0.1', 'searchrtb.com', 'localhost', 'www.searchrtb.com']
+ALLOWED_HOSTS = ['3.96.136.103', '127.0.0.1', 'searchrtb.com', 'localhost', 'www.searchrtb.com']
 
 # Application definition
 
