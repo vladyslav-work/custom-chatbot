@@ -142,6 +142,8 @@ def get_answer(question, user_id, save=True):
     # response = response.replace("\n", "<br>")
     while response.startswith('<br>'):
         response = response.lstrip('<br>')
+    response = response.lstrip().lstrip('```html')
+    response = response.rstrip().rstrip('```')
     response = replace_markdown_bold_with_html(response)
     new_chat['answer'] = response
     new_chat['received'] = datetime.datetime.now().isoformat()
