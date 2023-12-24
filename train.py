@@ -40,7 +40,7 @@ def read():
     embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY, show_progress_bar=True)
     docs = text_splitter.split_documents(documents)
     json_data = json.dumps(docs)
-    split_json = np.array_split(json_data, 176)
+    split_json = np.array_split(json_data, 350)
     split_parts = [json.loads(part) for part in split_json]
     for each_docs in split_parts:
         if os.path.exists(db_path):
