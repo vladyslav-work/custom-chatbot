@@ -25,6 +25,8 @@ def replace_markdown_bold_with_html(text):
     new_text = re.sub(r'(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)', r'<i>\1</i>', new_text, flags=re.DOTALL)
     # Replace multiline code block markdown with <code> HTML tags
     new_text = re.sub(r'\`\`\`([\s\S]*?)\`\`\`', r'<code>\1</code>', new_text)
+    new_text = re.sub(r'\[Download URL\]\((.*?)\)', r'<a href="\1">download</a>)', new_text)
+
     return new_text
 
 # get token
@@ -87,6 +89,7 @@ def get_answer(question, user_id, save=True):
     # Prompt
     template = """
                 Act as a AI assistant that assist users in searching for and understanding the Residential Tenancy Act of British Columbia.
+                You MUST present the results as HTML.
                 Following Context is the Residential Tenancy Act of British Columbia, the official forms that tenants and landlords need to use dependent on the issue, and many decisions for these.
                 Use the following pieces of context to answer the question.
                 You must provide answer based on the context and try to answer as much as possible.
@@ -94,6 +97,7 @@ def get_answer(question, user_id, save=True):
                 Give more weight to the context.
                 If the user sends a greeting, e.g. 'hi','hello' and 'good morning', don't make other answers, just send the user greeting and ask how you can help.
                 If you can't find answer in context, don't make wrong answer and say that, you don't have information of that question and what you can answer.
+                If users want forms, provide download links of the forms if possible.
                 You MUST present the results as HTML.
                 To help the user to understand your answer easily and make your answer looks clean, try to use form of a bullet list, ordered list, table, break lines and so on.
                 Make topics, titles, and main words and sentences presented in bold or italic
