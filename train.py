@@ -35,7 +35,7 @@ def read():
     loader = DirectoryLoader(temp_path, glob='**/*.pdf', silent_errors=True, show_progress=True, use_multithreading=True, loader_cls=PyMuPDFLoader)
     documents = loader.load()
     text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=400, chunk_overlap=20)
-    embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
+    embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY, show_progress_bar=True)
     docs = text_splitter.split_documents(documents)
     if os.path.exists(db_path):
         # The file exists in the specified folder
@@ -52,7 +52,10 @@ def read():
         print('docs 0====================>', len(docs))
         db = Chroma.from_documents(docs, embeddings, persist_directory=persist_directory)
         db.persist()
+        
         return False
+    
 
-read()
+value = read()
+print('trained :::::::::::::::::::::::: > ', value)
 
