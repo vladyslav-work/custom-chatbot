@@ -35,14 +35,14 @@ def read():
     documents = loader.load()
     text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=1000, chunk_overlap=20)
     embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
-    docs = text_splitter.split_documents((documents))
+    docs = text_splitter.split_documents(documents)
     if os.path.exists(db_path):
         # The file exists in the specified folder
         
         db = Chroma(persist_directory=persist_directory, embeddings=embeddings)
         texts = [doc.page_content for doc in docs]
         metadatas = [doc.metadata for doc in docs]
-        db.add_texts(texts, metadatas)
+        db.add_texts(texts=texts, metadatas=metadatas)
         db.persist()
         # delete_folder_contents(temp_path)
         return True
