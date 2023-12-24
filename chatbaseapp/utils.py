@@ -25,7 +25,7 @@ def replace_markdown_bold_with_html(text):
     new_text = re.sub(r'(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)', r'<i>\1</i>', new_text, flags=re.DOTALL)
     # Replace multiline code block markdown with <code> HTML tags
     new_text = re.sub(r'\`\`\`([\s\S]*?)\`\`\`', r'<code>\1</code>', new_text)
-    new_text = re.sub(r'\[(.*?)\]\((.*?)\)', r'<a href="\2">\1</a>', new_text)
+    new_text = re.sub(r'\[(.*?)\]\((.*?)\)', r'<a href="https://\2">\1</a>', new_text)
 
     return new_text
 
