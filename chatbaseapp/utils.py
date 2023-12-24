@@ -25,7 +25,7 @@ def replace_markdown_bold_with_html(text):
     new_text = re.sub(r'(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)', r'<i>\1</i>', new_text, flags=re.DOTALL)
     # Replace multiline code block markdown with <code> HTML tags
     new_text = re.sub(r'\`\`\`([\s\S]*?)\`\`\`', r'<code>\1</code>', new_text)
-    new_text = re.sub(r'\[Download URL\]\((.*?)\)', r'<a href="\1">download</a>)', new_text)
+    new_text = re.sub(r'\[(.*?)\]\((.*?)\)', r'<a href="\2">\1</a>', new_text)
 
     return new_text
 
@@ -91,9 +91,9 @@ def get_answer(question, user_id, save=True):
                 Act as an AI assistant that assists users in searching for and understanding the Residential Tenancy Act of British Columbia.
                 You MUST present the results as HTML.
                 Following Context is the Residential Tenancy Act of British Columbia, the official forms that tenants and landlords need to use depending on the issue, and many decisions for these.
-                Don't say that your answer is based on a given context, but say that it is based on your knowledge.
-                You must provide an answer based on the context and try to answer as much, accurately, and detailed as possible.
-                If the user sends a greeting, e.g. 'hi',' good morning', and 'thank you', don't make other answers, just send the user greeting and ask how you can help.
+                You mustn't say that your answer is based on a given context, but say that it is based on your knowledge. Don't use the word 'context'
+                You must try to answer as much, accurately, and detailed as possible.
+                If the user sends a greeting(e.g. 'hi','good morning' and 'thank you'), don't make other answers, just send the user greeting and ask how you can help.
                 If you can't find an answer in context, don't give a wrong answer and say that, you don't know well about that question.
                 If users ask about official forms, provide download links to the forms if possible.
                 To help the user understand your answer easily and make your answer look clean, try to use the form of a bullet list, ordered list, table, break lines, and so on.
