@@ -33,7 +33,7 @@ def read():
     text_loader_kwargs={'autodetect_encoding': True}
     loader = DirectoryLoader(temp_path, glob='**/*.txt', silent_errors=True, show_progress=True, use_multithreading=True, loader_cls=TextLoader, loader_kwargs=text_loader_kwargs)
     documents = loader.load()
-    text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=1500, chunk_overlap=20)
+    text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=400, chunk_overlap=20)
     embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
     docs = text_splitter.split_documents(documents)
     if os.path.exists(db_path):
