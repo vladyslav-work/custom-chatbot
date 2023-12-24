@@ -63,13 +63,22 @@ def send_verify_mail(user_email, token):
         mail_body=f'<table style="color:#000000; margin-top: 1.5rem; margin-right: 1rem; background-clip: padding-box; box-shadow: 0 0.125rem 0.625rem 0 rgba(76, 78, 100, 0.22); border-radius: 0.625rem; width: 100%; box-sizing: border-box;"><tbody><tr><td style="padding: 1.5rem; text-align: center; font-size: 24pt;">Welcome!</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">Thank you for signing up with Search RTB.</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">To begin your Search RTB journey, please confirm your signup.</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">Click the following button to confirm your signup:</td></tr><tr><td style="text-align: center; padding: 0.5rem;"><a type="button" style="padding: 0.5rem; padding-left: 1rem; padding-right: 1rem; display: inline-block; color: #fff; background-color: #666cff; border-color: #666cff; text-transform: uppercase; letter-spacing: 0.4px; box-shadow: 0px 4px 8px -4px rgba(76, 78, 100, 0.42); border-radius: 0.5rem; text-decoration: none;" href="https://pdfcake.com/verify/{token}">Confirm</a></td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem;">Sincerely yours,</td></tr><tr><td style="padding-left: 1rem; padding-right: 1rem; padding-bottom: 1.5rem;">Search RTB Team</td></tr></tbody></table>'
         message.attach(MIMEText(mail_body, 'html'))
 
+        print('message')
+
         # Connect to the SMTP server, start TLS encryption, and login
         server = smtplib.SMTP(smtp_server, port)
         server.starttls()
+
+        print('created')
+
         server.login(username, password)
+
+        print('logged in')
 
         # Send the email
         server.sendmail(sender_email, receiver_email, message.as_string())
+
+        print('sent')
         server.quit()
         return True
     except Exception as e:
