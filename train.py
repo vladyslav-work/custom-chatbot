@@ -30,8 +30,7 @@ def read():
         os.makedirs(persist_directory)
     if not os.path.exists(temp_path):
         os.makedirs(temp_path)
-    text_loader_kwargs={'autodetect_encoding': True}
-    loader = DirectoryLoader(temp_path, glob='**/*.txt', silent_errors=True, show_progress=True, use_multithreading=True, loader_cls=TextLoader, loader_kwargs=text_loader_kwargs)
+    loader = DirectoryLoader(temp_path, glob='**/*.pdf', silent_errors=True, show_progress=True, use_multithreading=True, loader_cls=PyMuPDFLoader)
     documents = loader.load()
     text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=400, chunk_overlap=20)
     embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
