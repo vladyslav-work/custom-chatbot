@@ -357,7 +357,7 @@
             {% endif %}
 
             <input type="hidden" name="redirect" value="{{ redirect }}" />
-            <button class="btn btn-primary d-grid w-100 mb-3">Sign in</button>
+            <button class="btn btn-primary d-grid w-100 mb-3">Sign in or Sign up</button>
             <div>
               <!-- Sign In With Google button with HTML data attributes API -->
               <div id="g_id_onload" data-client_id="{{ google_client_id }}" data-context="signin" data-ux_mode="popup" data-login-url="/" data-callback="handleCredentialResponse" data-auto_prompt="false"></div>
@@ -365,10 +365,6 @@
               <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="large" data-logo_alignment="center"></div>
             </div>
           </form>
-          <p class="text-center mt-2">
-            <span>New on our platform?</span>
-            <a href="/register"><span>Create an account</span></a>
-          </p>
         </div>
       </div>
       <!-- /Login -->
