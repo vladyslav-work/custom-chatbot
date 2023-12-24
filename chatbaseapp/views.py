@@ -44,7 +44,7 @@ def verify_email(request, token):
         else:
             user = User.objects.get(email=email)
         login(request, user)
-        return redirect('/pricing')
+        return redirect('/chat_page')
     except jwt.ExpiredSignatureError:
         message = 'Your verification link is expired. Please sign up again'
         return render(request, 'index.html', {'error': message, 'google_client_id': GOOGLE_CLIENT_ID})
@@ -52,7 +52,7 @@ def verify_email(request, token):
         # Handle invalid token
         message = 'Your verification link is invalid. Please sign up again'
         return render(request, 'index.html', {'error': message, 'google_client_id': GOOGLE_CLIENT_ID})
-    
+
 
 # Google Login.
 def google_login(request):

@@ -1,9 +1,6 @@
 import re, jwt, datetime, os, json
 from django.conf import settings
-from .models import ( User, Verification)
 from dotenv import load_dotenv
-from django.http import (JsonResponse, HttpResponse)
-from dateutil.relativedelta import relativedelta
 
 import smtplib
 from email.mime.text import MIMEText
@@ -79,59 +76,26 @@ def send_verify_mail(user_email, token):
 
 
 from langchain.vectorstores import Chroma
-from langchain.document_loaders import PyMuPDFLoader, TextLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.embeddings.openai import OpenAIEmbeddings
-
-
-# Create chromdb for each document when uploading
-def read(user_id, document_id):
-    document = Document.objects.get(id=document_id)
-    file_path = os.path.join(settings.MEDIA_ROOT, document.file.path)
-    documents = []
-    if document.need_ocr:
-        text_path = get_ocr_text(file_path)
-        file_loader = TextLoader(text_path)
-        documents = file_loader.load()
-        print(text_path)
-        os.remove(text_path)
-    else: 
-        file_loader = PyMuPDFLoader(file_path)
-        documents = file_loader.load()
-    text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=1000, chunk_overlap=20)
-    docs = text_splitter.split_documents((documents))
-    embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
-    if not os.path.exists(persist_directory):
-        os.makedirs(persist_directory)
-    try:
-        db = Chroma.from_documents(docs, embeddings, persist_directory=persist_directory)
-        db.persist()
-    except:
-        print('============ Empty PDF ==============')
-    return persist_directory
-
 from langchain.chains import ConversationalRetrievalChain
 from langchain.memory import ConversationBufferWindowMemory
 from langchain.prompts import PromptTemplate
-from langchain.embeddings.openai import OpenAIEmbeddings
-from langchain.vectorstores import Chroma
 from langchain.chat_models import ChatOpenAI
 
 # get answer to question
 def get_answer(question, user_id, save=True):
     # Prompt
     template = """
-                Act as a AI assistant that read PDF and chat with user to explain PDF.
-                Following Context is data of PDF that user want to know about information of.
+                Act as a AI assistant that assist users in searching for and understanding the Residential Tenancy Act of British Columbia.
+                Following Context is the Residential Tenancy Act of British Columbia, the official forms that tenants and landlords need to use dependent on the issue, and many decisions for these.
                 Use the following pieces of context to answer the question.
-                if the context is empty, answer that you can't get any data from the pdf and OCR may be needed
-                You can provide answer based on the context and try to answer as much as possible.
-                Keep the answer as concise as possible, explain in detail, add a deep thought at the end.
+                You must provide answer based on the context and try to answer as much as possible.
+                Keep the answer as concise as possible, explain in detail.
                 Give more weight to the context.
-                If the user sends a greeting such as 'hi','hello' and 'good morning', don't make other answers, just send the user greeting and ask what you can help.
-                If you can't find answer in pdf, don't make wrong answer and say that pdf don't have information of that question.
-                Present the results as HTML.
-                To help the user to understand your answer easily and make your answer looks clean, try to use form of a bullet list, ordered list, table, break lines.
+                If the user sends a greeting, e.g. 'hi','hello' and 'good morning', don't make other answers, just send the user greeting and ask how you can help.
+                If you can't find answer in context, don't make wrong answer and say that, you don't have information of that question and what you can answer.
+                You MUST present the results as HTML.
+                To help the user to understand your answer easily and make your answer looks clean, try to use form of a bullet list, ordered list, table, break lines and so on.
                 Make topics, titles, and main words and sentences presented in bold or italic
                 Don't begin your answer with new line.
 
@@ -149,7 +113,6 @@ def get_answer(question, user_id, save=True):
     new_chat['question'] = question
     new_chat['sent'] = datetime.datetime.now().isoformat()
 
-    db = Chroma(persist_directory=persist_directory, embedding_function=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY))
     llm = ChatOpenAI(openai_api_key=OPENAI_API_KEY, model_name='gpt-3.5-turbo')
     memory = ConversationBufferWindowMemory(memory_key='chat_history', return_messages=True)
     chat_history_path = os.path.join(settings.MEDIA_ROOT, str(user_id), 'history.json')
