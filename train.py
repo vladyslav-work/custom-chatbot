@@ -39,7 +39,7 @@ def read():
     if os.path.exists(db_path):
         # The file exists in the specified folder
         
-        db = Chroma(persist_directory=persist_directory, embeddings=embeddings)
+        db = Chroma(persist_directory=persist_directory, embedding_function=embeddings)
         texts = [doc.page_content for doc in docs]
         metadatas = [doc.metadata for doc in docs]
         db.add_texts(texts=texts, metadatas=metadatas)
