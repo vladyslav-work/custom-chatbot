@@ -119,7 +119,8 @@ def index(request):
 @login_required
 def chat_page(request):
     initial_question = '''
-        create only 3 questions I can ask you to help me to know summary, purpose and information of this pdf. do numbering questions e.g. 1.xxx, 2.yyy. 
+        create only 3 questions I can ask you to help me to understand the the Residential Tenancy Act of British Columbia. 
+        do numbering questions e.g. 1.xxx, 2.yyy. 
         I don't need any other answers.
     '''
     questions: str = get_answer(initial_question, request.user.id, save=False)
