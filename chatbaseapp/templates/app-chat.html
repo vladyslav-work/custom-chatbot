@@ -120,11 +120,11 @@
                       <div class="chat-message-text">
                         <p class="mb-0 message">
                           Hello. Here you can ask questions to me.<br>
-                          If you don't know what to ask, you can use the following questions.<br>
-                          {% for question in questions %}
+                          Feel free to ask me, how can I help you?<br>
+                          {% comment %} {% for question in questions %}
                             <br>
                             <span class="question">{{ question | safe }}</span>
-                          {% endfor %}
+                          {% endfor %} {% endcomment %}
                       </div>
                     </div>
                   </div>

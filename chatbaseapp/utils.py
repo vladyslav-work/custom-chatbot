@@ -19,6 +19,7 @@ persist_directory = os.path.join(settings.MEDIA_ROOT, 'chromadb')
 
 # convert openai response to html
 def replace_markdown_bold_with_html(text):
+    return text
     # Replace bold markdown with <strong> HTML tags
     new_text = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', text, flags=re.DOTALL)
     # Replace italic markdown with <i> HTML tags (avoiding matches within <strong> tags)
