@@ -129,6 +129,8 @@ def chat_page(request):
         with open(chat_history_path) as json_file:
         # Read the JSON data from the file
             chats = json.load(json_file)
+    if not os.path.exists(os.path.join(settings.MEDIA_ROOT, str(request.user.id))):
+        os.makedirs(os.path.join(settings.MEDIA_ROOT, str(request.user.id)))
     for chat in chats:
         chat['answer'] = chat['answer'].replace('\n', '<br>')
         chat['sent'] = datetime.datetime.fromisoformat(chat['sent'])
