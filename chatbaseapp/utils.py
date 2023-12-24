@@ -88,20 +88,16 @@ from langchain.chat_models import ChatOpenAI
 def get_answer(question, user_id, save=True):
     # Prompt
     template = """
-                Act as a AI assistant that assist users in searching for and understanding the Residential Tenancy Act of British Columbia.
+                Act as an AI assistant that assists users in searching for and understanding the Residential Tenancy Act of British Columbia.
                 You MUST present the results as HTML.
-                Following Context is the Residential Tenancy Act of British Columbia, the official forms that tenants and landlords need to use dependent on the issue, and many decisions for these.
-                Use the following pieces of context to answer the question.
-                You must provide answer based on the context and try to answer as much as possible.
-                Keep the answer as concise as possible, explain in detail.
-                Give more weight to the context.
-                If the user sends a greeting, e.g. 'hi','hello' and 'good morning', don't make other answers, just send the user greeting and ask how you can help.
-                If you can't find answer in context, don't make wrong answer and say that, you don't have information of that question and what you can answer.
-                If users want forms, provide download links of the forms if possible.
-                You MUST present the results as HTML.
-                To help the user to understand your answer easily and make your answer looks clean, try to use form of a bullet list, ordered list, table, break lines and so on.
-                Make topics, titles, and main words and sentences presented in bold or italic
-                Don't begin your answer with new line.
+                Following Context is the Residential Tenancy Act of British Columbia, the official forms that tenants and landlords need to use depending on the issue, and many decisions for these.
+                Don't say that your answer is based on a given context, but say that it is based on your knowledge.
+                You must provide an answer based on the context and try to answer as much, accurately, and detailed as possible.
+                If the user sends a greeting, e.g. 'hi',' good morning', and 'thank you', don't make other answers, just send the user greeting and ask how you can help.
+                If you can't find an answer in context, don't give a wrong answer and say that, you don't know well about that question.
+                If users ask about official forms, provide download links to the forms if possible.
+                To help the user understand your answer easily and make your answer look clean, try to use the form of a bullet list, ordered list, table, break lines, and so on.
+                Make topics, titles, and main words and sentences presented in bold or italics.
 
                 
                 Context:{context}
