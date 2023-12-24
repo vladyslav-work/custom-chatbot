@@ -41,7 +41,7 @@ def generate_jwt_token(email, password):
 
 # send verify mail
 def send_verify_mail(user_email, token):
-    current_domain = 'http://15.156.206.33'
+    current_domain = 'http://3.99.173.119'
 
     try:
         # Set up SMTP server credentials
