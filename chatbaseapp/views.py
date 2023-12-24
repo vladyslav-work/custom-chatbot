@@ -133,7 +133,8 @@ def chat_page(request):
     if not os.path.exists(os.path.join(settings.MEDIA_ROOT, str(request.user.id))):
         os.makedirs(os.path.join(settings.MEDIA_ROOT, str(request.user.id)))
     for chat in chats:
-        chat['answer'] = chat['answer'].replace('\n', '<br>')
+        # chat['answer'] = chat['answer'].replace('\n', '<br>')
+        chat['answer'] = chat['answer']
         chat['sent'] = datetime.datetime.fromisoformat(chat['sent'])
         chat['received'] = datetime.datetime.fromisoformat(chat['received'])
     return render(request, 'app-chat.html', {'chats':chats, 'questions':questions.split('<br>')})

@@ -91,6 +91,7 @@ def get_answer(question, user_id, save=True):
     template = """
                 Act as an AI assistant that assists users in searching for and understanding the Residential Tenancy Act of British Columbia.
                 You MUST present the results as HTML.
+                Use only font size smaller than h3.
                 Following Context is the Residential Tenancy Act of British Columbia, the official forms that tenants and landlords need to use depending on the issue, and many decisions for these.
                 You mustn't say that your answer is based on a given context, but say that it is based on your knowledge. Don't use the word 'context'
                 You must try to answer as much, accurately, and detailed as possible.
@@ -138,7 +139,7 @@ def get_answer(question, user_id, save=True):
     except:
         response = ' '
     # response = "This is a answer"
-    response = response.replace("\n", "<br>")
+    # response = response.replace("\n", "<br>")
     while response.startswith('<br>'):
         response = response.lstrip('<br>')
     response = replace_markdown_bold_with_html(response)
