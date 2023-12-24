@@ -32,7 +32,7 @@ def read():
         os.makedirs(temp_path)
     
     loader = DirectoryLoader(temp_path, silent_errors=True, show_progress=True, use_multithreading=True)
-    documents = loader.load(temp_path)
+    documents = loader.load()
     text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=1000, chunk_overlap=20)
     embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
     docs = text_splitter.split_documents((documents))
