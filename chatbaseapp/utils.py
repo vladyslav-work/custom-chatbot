@@ -96,7 +96,7 @@ def get_answer(question, user_id, save=True):
                 You mustn't say that your answer is based on a given context, but say that it is based on your knowledge. Don't use the word 'context'
                 You must try to answer as much, accurately, and detailed as possible.
                 If the user sends a greeting(e.g. 'hi','good morning' and 'thank you'), don't make other answers, just send the user greeting and ask how you can help.
-                If you can't find an answer in context, don't give a wrong answer and say that, you don't know well about that question.
+                If you can't find an answer in context, don't give a wrong answer and say that, sorry but I don't have enough information to answer that question.
                 If users ask about official forms, provide download links to the forms if possible.
                 To help the user understand your answer easily and make your answer look clean, try to use the form of a bullet list, ordered list, table, break lines, and so on.
                 Make topics, titles, and main words and sentences presented in bold or italics.
