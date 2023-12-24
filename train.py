@@ -38,7 +38,7 @@ def read():
     docs = text_splitter.split_documents(documents)
     if os.path.exists(db_path):
         # The file exists in the specified folder
-        
+        print('docs 1====================>', len(docs))
         db = Chroma(persist_directory=persist_directory, embedding_function=embeddings)
         texts = [doc.page_content for doc in docs]
         metadatas = [doc.metadata for doc in docs]
@@ -48,6 +48,7 @@ def read():
         return True
     else:
         # The file does not exist in the specified folder
+        print('docs 0====================>', len(docs))
         db = Chroma.from_documents(docs, embeddings, persist_directory=persist_directory)
         db.persist()
         return False
