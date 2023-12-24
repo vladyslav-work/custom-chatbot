@@ -113,7 +113,7 @@ def get_answer(question, user_id, save=True):
     new_chat['question'] = question
     new_chat['sent'] = datetime.datetime.now().isoformat()
 
-    llm = ChatOpenAI(openai_api_key=OPENAI_API_KEY, model_name='gpt-3.5-turbo')
+    llm = ChatOpenAI(openai_api_key=OPENAI_API_KEY, model_name='gpt-4-1106-preview')
     memory = ConversationBufferWindowMemory(memory_key='chat_history', return_messages=True)
     chat_history_path = os.path.join(settings.MEDIA_ROOT, str(user_id), 'history.json')
     chats = []
