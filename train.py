@@ -39,27 +39,25 @@ def read():
     text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=400, chunk_overlap=20)
     embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY, show_progress_bar=True)
     docs = text_splitter.split_documents(documents)
-    json_data = json.dumps(docs)
-    split_json = np.array_split(json_data, 350)
-    split_parts = [json.loads(part) for part in split_json]
-    for each_docs in split_parts:
-        if os.path.exists(db_path):
-            # The file exists in the specified folder
-            print('docs 1====================>', len(each_docs))
-            db = Chroma(persist_directory=persist_directory, embedding_function=embeddings)
-            texts = [doc.page_content for doc in each_docs]
-            metadatas = [doc.metadata for doc in each_docs]
-            db.add_texts(texts=texts, metadatas=metadatas)
-            db.persist()
-            # delete_folder_contents(temp_path)
-            return True
-        else:
-            # The file does not exist in the specified folder
-            print('docs 0====================>', len(each_docs))
-            db = Chroma.from_documents(docs, embeddings, persist_directory=persist_directory)
-            db.persist()
-        
-            return False
+    
+    
+    if os.path.exists(db_path):
+        # The file exists in the specified folder
+        print('docs 1====================>', len(docs))
+        db = Chroma(persist_directory=persist_directory, embedding_function=embeddings)
+        texts = [doc.page_content for doc in docs]
+        metadatas = [doc.metadata for doc in docs]
+        db.add_texts(texts=texts, metadatas=metadatas)
+        db.persist()
+        # delete_folder_contents(temp_path)
+        return True
+    else:
+        # The file does not exist in the specified folder
+        print('docs 0====================>', len(docs))
+        db = Chroma.from_documents(docs, embeddings, persist_directory=persist_directory)
+        db.persist()
+    
+        return False
     
 
 value = read()
