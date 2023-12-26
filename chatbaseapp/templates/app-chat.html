@@ -418,7 +418,7 @@
           },
           data: { documentId: '{{document.id}}' },
           success: function (data) {
-            $('#chat-history-ul').html($('#chat-history-ul li:first-child'))
+            $('#chat-history-ul').html($('#chat-history-ul li.chat-message:first-child'))
           }
         })
       })
