@@ -1,6 +1,9 @@
 import os
+from dotenv import load_dotenv
 
-OPENAI_API_KEY = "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"
+load_dotenv()
+
+OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
 
 persist_directory = "/home/ubuntu/custom-chatbot/media/chromadb"
 
