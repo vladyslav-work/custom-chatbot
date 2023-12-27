@@ -4,3 +4,5 @@ media/
 *__pycache__
 .vscode/
 note.txt
+pinecone-text.py
+pinecone.py
