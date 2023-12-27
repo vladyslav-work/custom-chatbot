@@ -16,18 +16,6 @@ PINECONE_API_ENV = os.getenv('PINECONE_API_ENV')
 PINECONE_INDEX_NAME = os.getenv('PINECONE_INDEX_NAME')
 pinecone.init(api_key=PINECONE_API_KEY, environment=PINECONE_API_ENV)
 
-def delete_folder_contents(folder_path):
-    for root, dirs, files in os.walk(folder_path):
-        # Delete all files
-        for file in files:
-            file_path = os.path.join(root, file)
-            os.remove(file_path)
-
-        # Delete all subdirectories
-        for dir in dirs:
-            dir_path = os.path.join(root, dir)
-            os.rmdir(dir_path)
-
 # Create chromdb for each document when uploading
 def read():
     temp_path = "/home/ubuntu/custom-chatbot/media/temp"
