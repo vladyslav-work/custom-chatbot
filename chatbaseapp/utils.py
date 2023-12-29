@@ -79,12 +79,18 @@ def send_verify_mail(user_email, token):
         return False
 
 
-from langchain.vectorstores import Chroma
+from langchain.vectorstores.pinecone import Pinecone
 from langchain.embeddings.openai import OpenAIEmbeddings
 from langchain.chains import ConversationalRetrievalChain
 from langchain.memory import ConversationBufferWindowMemory
 from langchain.prompts import PromptTemplate
 from langchain.chat_models import ChatOpenAI
+import pinecone
+
+PINECONE_API_KEY = os.getenv('PINECONE_API_KEY')
+PINECONE_API_ENV = os.getenv('PINECONE_API_ENV')
+PINECONE_INDEX_NAME = os.getenv('PINECONE_INDEX_NAME')
+pinecone.init(api_key=PINECONE_API_KEY, environment=PINECONE_API_ENV)
 
 # get answer to question
 def get_answer(question, user_id, save=True):
@@ -129,16 +135,22 @@ def get_answer(question, user_id, save=True):
                 memory.chat_memory.add_ai_message(chat['answer'])
     db = None
     try:
-        db = Chroma(persist_directory=persist_directory, embedding_function=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY))
+        db = Pinecone.from_existing_index(
+            index_name=PINECONE_INDEX_NAME, 
+            embedding=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY),
+            namespace='rtb'
+        )
         qa = ConversationalRetrievalChain.from_llm(llm, retriever=db.as_retriever(), memory = memory)
-    except:
-        qa = ConversationalRetrievalChain.from_llm(llm, memory = memory)
-    qa.combine_docs_chain.llm_chain.prompt = prompt
+        qa.combine_docs_chain.llm_chain.prompt = prompt
+    except Exception as e:
+        print("Error : ", e)
+        # qa = ConversationalRetrievalChain.from_llm(llm, memory = memory)
+    
     # langchain
     try: 
         response: str = qa.run(question)
     except:
-        response = ' '
+        response = '<i>Sorry, I can\'t connect with server</i>'
     # response = "This is a answer"
     # response = response.replace("\n", "<br>")
     while response.startswith('<br>'):
