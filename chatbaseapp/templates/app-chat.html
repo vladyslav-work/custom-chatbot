@@ -307,7 +307,7 @@
                 <div class="d-flex overflow-hidden">
                   <div class="chat-message-wrapper flex-grow-1">
                     <div class="chat-message-text">
-                      <pre class="mb-0">${question.replace(/\n/g, '<br>')}</pre>
+                      <pre class="mb-0">${question}</pre>
                     </div>
                     <div class="text-end text-muted">
                       <i class="mdi mdi-check mdi-14px text-success me-1" style="display:none"></i>
@@ -368,7 +368,7 @@
                   </li>
                 `
           $('#chat-history-ul').append(answer)
-          lastChild = $('#chat-history-ul li:last-child p');
+          lastChild = $('#chat-history-ul li:last-child pre');
           slideShow(data)
         }
       })
