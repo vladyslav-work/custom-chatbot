@@ -85,6 +85,7 @@ from langchain.memory import ConversationBufferWindowMemory
 from langchain.prompts import PromptTemplate
 from langchain.chat_models import ChatOpenAI
 import pinecone
+import markdown
 
 PINECONE_API_KEY = os.getenv('PINECONE_API_KEY')
 PINECONE_API_ENV = os.getenv('PINECONE_API_ENV')
@@ -155,6 +156,7 @@ def get_answer(question, user_id, save=True):
         response = response.lstrip('<br>')
     response = response.lstrip().lstrip('```html')
     response = response.rstrip().rstrip('```')
+    response = markdown.markdown(response)
     response = replace_markdown_bold_with_html(response)
     new_chat['answer'] = response
     new_chat['received'] = datetime.datetime.now().isoformat()
