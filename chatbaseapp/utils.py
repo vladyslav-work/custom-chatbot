@@ -96,7 +96,6 @@ def get_answer(question, user_id, save=True):
     # Prompt
     template = """
                 Act as an AI assistant that assists users in searching for and understanding the Residential Tenancy Act of British Columbia.
-                You MUST present the results as HTML elements using a same font size.
                 Following Context is the Residential Tenancy Act of British Columbia, the official forms that tenants and landlords need to use depending on the issue, and many related decisions.
                 You mustn't reply that your answer is from given context, but say that it is from your extensive knowledge base.
                 You must try to answer as much, accurately, and detailed as possible.
