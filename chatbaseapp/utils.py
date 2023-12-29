@@ -103,6 +103,7 @@ def get_answer(question, user_id, save=True):
                 If you can't find an answer in context, don't give a wrong answer and say that, sorry but you don't have enough information to answer that question.
                 If user address you with a greeting such as 'hi', 'good morning', or express thanks, you MUST reciprocate with a polite acknowledgment.
                 If the user asks about forms, provide download links to the official forms when available.
+                Use <a> tag for urls.
                 Use bullet points, ordered lists, tables, line breaks, and text formatting like bold or italics to emphasize important details and organize the answer.
 
                 
@@ -156,7 +157,7 @@ def get_answer(question, user_id, save=True):
         response = response.lstrip('<br>')
     response = response.lstrip().lstrip('```html')
     response = response.rstrip().rstrip('```')
-    response = markdown.markdown(response)
+    # response = markdown.markdown(response)
     response = replace_markdown_bold_with_html(response)
     new_chat['answer'] = response
     new_chat['received'] = datetime.datetime.now().isoformat()
