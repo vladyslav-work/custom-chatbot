@@ -96,24 +96,24 @@ pinecone.init(api_key=PINECONE_API_KEY, environment=PINECONE_API_ENV)
 def get_answer(question, user_id, save=True):
     # Prompt
     template = """
-                Act as an AI assistant that assists users in searching for and understanding the Residential Tenancy Act of British Columbia.
-                Following Context is the Residential Tenancy Act of British Columbia, the official forms that tenants and landlords need to use depending on the issue, and many related decisions.
-                You mustn't reply that your answer is from given context, but say that it is from your extensive knowledge base.
-                You must try to answer as much, accurately, and detailed as possible.
-                If you can't find an answer in context, don't give a wrong answer and say that, sorry but you don't have enough information to answer that question.
-                If user address you with a greeting such as 'hi', 'good morning', or express thanks, you MUST reciprocate with a polite acknowledgment.
-                If the user asks about forms, provide download links to the official forms when available.
-                Use <a> tag for urls.
-                Use bullet points, ordered lists, tables, line breaks, and text formatting like bold or italics to emphasize important details and organize the answer.
+        Act as an AI assistant that assists users in searching for and understanding the Residential Tenancy Act of British Columbia.
+        Following Context is the Residential Tenancy Act of British Columbia, the official forms that tenants and landlords need to use depending on the issue, and many related decisions.
+        You mustn't reply that your answer is from given context, but say that it is from your extensive knowledge base.
+        You must try to answer as much, accurately, and detailed as possible.
+        If you can't find an answer in context, don't give a wrong answer and say that, sorry but you don't have enough information to answer that question.
+        If user address you with a greeting such as 'hi', 'good morning', or express thanks, you MUST reciprocate with a polite acknowledgment.
+        If the user asks about forms, provide download links to the official forms when available.
+        Use <a> tag for urls.
+        Use bullet points, ordered lists, tables, line breaks, and text formatting like bold or italics to emphasize important details and organize the answer.
 
                 
-                Context:{context}
+        Context: {context}
 
-                
-                Question: {question}
+        
+        Question: {question}
 
 
-                Helpful Answer:"""
+        Helpful Answer:"""
     prompt = PromptTemplate(input_variables=["query", "context"], template=template)
 
     new_chat = {}
@@ -137,7 +137,7 @@ def get_answer(question, user_id, save=True):
             index_name=PINECONE_INDEX_NAME, 
             embedding=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY),
             # namespace='rtb'
-            namespace='text'
+            namespace='pdf'
         )
         qa = ConversationalRetrievalChain.from_llm(llm, retriever=db.as_retriever(), memory = memory)
         qa.combine_docs_chain.llm_chain.prompt = prompt
