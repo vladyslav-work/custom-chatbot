@@ -147,7 +147,8 @@ def get_answer(question, user_id, save=True):
     # langchain
     try: 
         response: str = qa.run(question)
-    except:
+    except Exception as e:
+        print(e)
         response = '<i>Sorry, I can\'t connect with server</i>'
     # response = "This is a answer"
     # response = response.replace("\n", "<br>")
