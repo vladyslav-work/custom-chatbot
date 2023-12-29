@@ -5,4 +5,4 @@ media/
 .vscode/
 note.txt
 pinecone-text.py
-pinecone.py
+pinecone-pdf.py
