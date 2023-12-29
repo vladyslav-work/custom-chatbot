@@ -1,7 +1,7 @@
 import os, glob
 from dotenv import load_dotenv
 from langchain.vectorstores import Chroma
-from langchain.document_loaders import PyMuPDFLoader, DirectoryLoader
+from langchain.document_loaders import PyMuPDFLoader, DirectoryLoader, PyPDFLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.embeddings.openai import OpenAIEmbeddings
 from langchain.docstore.document import Document
@@ -40,7 +40,7 @@ def read():
         )
     for dir in directories:
         print(f'===== {count} of {len(directories)} : {dir} ===== >')
-        loader = DirectoryLoader(dir, glob='**/*.pdf', silent_errors=True, show_progress=True, use_multithreading=True)
+        loader = DirectoryLoader(dir, glob='**/*.pdf', silent_errors=True, show_progress=True, use_multithreading=True, loader=PyPDFLoader)
         documents = loader.load()
         text_splitter = RecursiveCharacterTextSplitter(['\n\n', '\n', ' '], chunk_size=400, chunk_overlap=20)
         docs = text_splitter.split_documents(documents)
