@@ -136,7 +136,7 @@ def get_answer(question, user_id, save=True):
             index_name=PINECONE_INDEX_NAME, 
             embedding=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY),
             # namespace='rtb'
-            namespace='decision'
+            namespace='text'
         )
         qa = ConversationalRetrievalChain.from_llm(llm, retriever=db.as_retriever(), memory = memory)
         qa.combine_docs_chain.llm_chain.prompt = prompt
