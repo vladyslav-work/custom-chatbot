@@ -103,7 +103,7 @@ def get_answer(question, user_id, save=True):
                 You must try to answer as much, accurately, and detailed as possible.
                 If you can't find an answer in context, don't give a wrong answer and say that, sorry but you don't have enough information to answer that question.
                 If user address you with a greeting such as 'hi', 'good morning', or express thanks, you MUST reciprocate with a polite acknowledgment.
-                If users require official forms, provide download links to the forms when available.
+                If the user asks about forms, provide download links to the official forms when available.
                 Use bullet points, ordered lists, tables, line breaks, and text formatting like bold or italics to emphasize important details and organize the answer.
 
                 
