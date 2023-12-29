@@ -14,7 +14,6 @@ PORKBUN_PASSWORD = os.getenv('PORKBUN_PASSWORD')
 EMAIL_ADDRESS = os.getenv('EMAIL_ADDRESS')
 
 
-persist_directory = os.path.join(settings.MEDIA_ROOT, 'chromadb')
 
 
 # convert openai response to html
@@ -24,7 +23,7 @@ def replace_markdown_bold_with_html(text):
     new_text = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', text, flags=re.DOTALL)
     # Replace italic markdown with <i> HTML tags (avoiding matches within <strong> tags)
     new_text = re.sub(r'(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)', r'<i>\1</i>', new_text, flags=re.DOTALL)
-    return new_text
+    # return new_text
     # Replace multiline code block markdown with <code> HTML tags
     new_text = re.sub(r'\`\`\`([\s\S]*?)\`\`\`', r'<code>\1</code>', new_text)
     # new_text = re.sub(r'\[(.*?)\]\((.*?)\)', r'<a href="https://\2">\1</a>', new_text)

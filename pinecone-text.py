@@ -23,9 +23,9 @@ def read():
     # loader = DirectoryLoader(temp_path, glob='**/*.pdf', silent_errors=True, show_progress=True, use_multithreading=True, loader_cls=TextLoader, loader_kwargs=text_loader_kwargs)
     embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY, show_progress_bar=True)
     vs = Pinecone.from_existing_index(
-            index_name=PINECONE_INDEX_NAME, 
+            index_name=PINECONE_INDEX_NAME,
             embedding=embeddings,
-            namespace='rtb'
+            namespace='text'
         )
     text_loader_kwargs={'autodetect_encoding': True}
     loader = DirectoryLoader(temp_path, glob='**/*.txt', silent_errors=True, show_progress=True, use_multithreading=True, loader_cls=TextLoader, loader_kwargs=text_loader_kwargs)
