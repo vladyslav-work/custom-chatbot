@@ -36,7 +36,7 @@ def read():
     vs = Pinecone.from_existing_index(
             index_name=PINECONE_INDEX_NAME,
             embedding=embeddings,
-            namespace='rtb'
+            namespace='pdf'
         )
     for dir in directories:
         print(f'===== {count} of {len(directories)} : {dir} ===== >')
