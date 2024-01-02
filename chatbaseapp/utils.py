@@ -79,6 +79,7 @@ def send_verify_mail(user_email, token):
 
 
 from langchain.vectorstores.pinecone import Pinecone
+from langchain.vectorstores import chroma
 from langchain.embeddings.openai import OpenAIEmbeddings
 from langchain.chains import ConversationalRetrievalChain
 from langchain.memory import ConversationBufferWindowMemory
@@ -133,12 +134,14 @@ def get_answer(question, user_id, save=True):
                 memory.chat_memory.add_ai_message(chat['answer'])
     db = None
     try:
-        db = Pinecone.from_existing_index(
-            index_name=PINECONE_INDEX_NAME, 
-            embedding=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY),
-            # namespace='rtb'
-            namespace='pdf'
-        )
+        # db = Pinecone.from_existing_index(
+        #     index_name=PINECONE_INDEX_NAME, 
+        #     embedding=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY),
+        #     # namespace='rtb'
+        #     namespace='pdf'
+        # )
+        persist_directory = "/home/ubuntu/custom-chatbot/media/chromadb"
+        db = chroma.Chroma(persist_directory=persist_directory, embedding_function=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY))
         qa = ConversationalRetrievalChain.from_llm(llm, retriever=db.as_retriever(), memory = memory)
         qa.combine_docs_chain.llm_chain.prompt = prompt
     except Exception as e:
