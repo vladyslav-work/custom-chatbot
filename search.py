@@ -8,7 +8,7 @@ es = Elasticsearch(
     )
 
 def search(query : str) -> str:
-    response = es.search(index='decisions', query={"multi_match": {"query": query, "fields":["filename", "content"]}}, size=5)
+    response = es.search(index='decisions', query={"match": {"content": query}}, size=5)
     print([decision['_source']['filename'] for decision in response['hits']['hits']])
     return response['hits']['hits']
 
