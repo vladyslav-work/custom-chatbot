@@ -13,4 +13,4 @@ def search(query : str) -> str:
     return response['hits']['hits']
 
 
-search('dwig woe iqop wigfpw ogh qop whg')
+search('decisions that tenants won')
