@@ -5,7 +5,6 @@ from elasticsearch import Elasticsearch
 es = Elasticsearch(
     ['https://localhost:9200'],
     http_auth=('elastic', 'lOYu8=DcL0XSj1xi5uBi'),
-    use_ssl=True,
     verify_certs=True,
     ca_certs='/home/ubuntu/elasticsearch-8.11.3/config/certs/http_ca.crt'
     )
