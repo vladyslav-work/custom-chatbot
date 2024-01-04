@@ -13,4 +13,4 @@ def search(query : str) -> str:
     return response['hits']['hits']
 
 
-search('5 decisions that landlord won in October')
+search('5 decisions that landlord won in 2023.10.')
