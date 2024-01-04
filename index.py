@@ -26,7 +26,7 @@ def index_pdf_files(directory):
                     'content': content,
                 })
 
-temp_path = "/home/ubuntu/custom-chatbot/media/temp"
+temp_path = "/home/ubuntu/custom-chatbot/media/decisions"
 directories = []
 for root, dirs, _ in os.walk(temp_path):
     # Delete all files
