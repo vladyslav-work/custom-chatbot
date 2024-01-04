@@ -12,3 +12,8 @@ class Verification(models.Model):
     password = models.CharField(max_length=100, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     modified_at = models.DateTimeField(auto_now=True)
+
+
+class Decision(models.Model):
+    year = models.IntegerField()
+    month = models.IntegerField()

@@ -17,3 +17,5 @@ pytesseract==0.3.10
 pinecone-client==2.2.4
 markdown==3.5.1
 pypdf==3.17.4
+elasticsearch==8.11.1
+elasticsearch-dsl==8.11.0

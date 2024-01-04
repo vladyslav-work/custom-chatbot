@@ -279,3 +279,19 @@ def get_ocr_text(pdf_path):
     return text_file
     # End of main function!
 
+from django.http import JsonResponse
+from elasticsearch import Elasticsearch
+
+es = Elasticsearch(
+    ['https://localhost:9200'],
+    http_auth=('elastic', 'lOYu8=DcL0XSj1xi5uBi'),
+    use_ssl=True,
+    verify_certs=True,
+    ca_certs='/home/ubuntu/elasticsearch-8.11.3/config/certs/http_ca.crt'
+    )
+
+def search(query : str) -> str:
+    response = es.search(index='decisions', query={"multi_match": {"query": query, "fields":["filename", "content"]}}, size=5)
+    print(response)
+    return response['hits']['hits']
+

@@ -53,6 +53,12 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+ELASTICSEARCH_DSL = {
+    'default': {
+        'hosts': 'https://localhost:9200'
+    },
+}
+
 ROOT_URLCONF = 'chatbase.urls'
 
 TEMPLATES = [
